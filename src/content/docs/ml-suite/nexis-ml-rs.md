@@ -3,14 +3,14 @@ title: nexis-ml-rs (Rust)
 description: The Python-free, single-binary Rust ML engine for the Nexis ML Lab.
 ---
 
-`nexis-ml-rs` is a **Python-free, single-binary** ML engine for Nexis — the same
+`nexis-ml-rs` is a **Python-free, single-binary** ML engine for Nexis: the same
 job as [`nexis-ml`](/ml-suite/nexis-ml/), but as one downloadable binary with no
 Python or PyTorch toolchain required. It's designed like a downloadable language
 server: fetch it, and the ML Lab panel can train and run models on a machine
 that has no Python at all.
 
 It speaks the **same NDJSON protocol** and writes the **same run store** as the
-Python engine, so Nexis renders runs from either with zero changes — a
+Python engine, so Nexis renders runs from either with zero changes: a
 Rust-produced run can be read by the Python `nexis-ml runs`.
 
 ## Backends
@@ -18,9 +18,9 @@ Rust-produced run can be read by the Python `nexis-ml runs`.
 Training runs on [`burn`](https://github.com/tracel-ai/burn). Pick the backend
 with `[train] device` in `train.toml`:
 
-- `auto` — choose automatically.
-- `cpu` — burn's `ndarray` backend.
-- `gpu` — burn's **wgpu** backend (Vulkan / DX12 / Metal), with no vendor
+- `auto`: choose automatically.
+- `cpu`: burn's `ndarray` backend.
+- `gpu`: burn's **wgpu** backend (Vulkan / DX12 / Metal), with no vendor
   toolchain required.
 
 Both backends include autodiff.
@@ -52,7 +52,7 @@ nexis-ml serve --run <id> my-run # inference loop: one JSON request per stdin li
 ## When to use it
 
 Use `nexis-ml-rs` when you want a **single ~31 MB binary** and no Python
-dependency — for example on a fresh machine, a CI runner, or a container. When
+dependency: for example on a fresh machine, a CI runner, or a container. When
 you want the full feature set (including the tiny GPT text template), use the
 Python engine [`nexis-ml`](/ml-suite/nexis-ml/). The ML Lab panel auto-detects
 whichever is installed.

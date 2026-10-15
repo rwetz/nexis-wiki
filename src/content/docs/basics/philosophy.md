@@ -1,6 +1,6 @@
 ---
 title: Philosophy
-description: The principles behind Nexis — local-first, private, lightweight, and transparent.
+description: The principles behind Nexis, local-first, private, lightweight, and transparent.
 ---
 
 Nexis is shaped by a few firm principles. They explain most of the product
@@ -13,7 +13,7 @@ feature. API keys are saved through the **OS keychain** via Rust's `keyring`
 crate, not in Nexis settings or `localStorage`. The OS may persist its keychain
 on disk. Nexis does not include usage telemetry.
 
-If you don't want to use a cloud model at all, you don't have to — Nexis runs
+If you don't want to use a cloud model at all, you don't have to: Nexis runs
 fully offline against **LM Studio**, **MLX**, or **Ollama**.
 
 ## Native by construction
@@ -29,7 +29,7 @@ The AI is powerful but governed by visible policies:
 
 - Tool policies are configurable per capability: prompt every time, deny,
   allow, or auto-approve only shell commands that pass a strict read-only check.
-- AI-proposed edits appear as **per-hunk diffs** — approve or reject each change.
+- AI-proposed edits appear as **per-hunk diffs**: approve or reject each change.
 - The **AI context inspector** shows exactly what is being sent to the model.
 - **Private terminals** are walled off: the AI cannot read their scrollback.
 

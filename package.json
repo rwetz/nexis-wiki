@@ -2,7 +2,7 @@
   "name": "nexis-wiki",
   "type": "module",
   "version": "0.1.0",
-  "description": "Documentation wiki for the Nexis ecosystem — Astro + Starlight.",
+  "description": "Documentation wiki for the Nexis ecosystem, Astro + Starlight.",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",

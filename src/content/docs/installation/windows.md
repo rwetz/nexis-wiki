@@ -10,8 +10,8 @@ Nexis provides an `NSIS` installer and an `MSI` package for Windows, and treats
 
 Download either installer from the [releases page](https://github.com/rwetz/Nexis/releases):
 
-- **NSIS** (`Nexis_*_x64-setup.exe`) — the standard installer.
-- **MSI** (`Nexis_*_x64_en-US.msi`) — for managed / enterprise deployment.
+- **NSIS** (`Nexis_*_x64-setup.exe`): the standard installer.
+- **MSI** (`Nexis_*_x64_en-US.msi`): for managed / enterprise deployment.
 
 Run it and follow the prompts.
 

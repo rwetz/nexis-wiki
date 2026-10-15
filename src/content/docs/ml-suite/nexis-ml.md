@@ -3,14 +3,14 @@ title: nexis-ml (Python)
 description: The PyTorch-based Python ML engine for the Nexis ML Lab.
 ---
 
-`nexis-ml` is the **Python engine** for the [ML Suite](/ml-suite/) — a
+`nexis-ml` is the **Python engine** for the [ML Suite](/ml-suite/): a
 hobby-grade ML tool to create, train, and inspect **small models on small data**,
 with metrics streamed live to the Nexis terminal (or plain text in any other
 shell).
 
 It's the full-featured engine: the Nexis ML Lab ships the UI (panels, live
 charts, run browser) and spawns `nexis-ml` to do the actual work. It's also
-useful standalone — every command works in a plain shell.
+useful standalone: every command works in a plain shell.
 
 ## Install
 
@@ -43,6 +43,6 @@ identically.
 
 :::tip[No Python?]
 If you'd rather not install a Python/PyTorch toolchain, use the single-binary
-Rust engine [`nexis-ml-rs`](/ml-suite/nexis-ml-rs/) instead — the ML Lab panel
+Rust engine [`nexis-ml-rs`](/ml-suite/nexis-ml-rs/) instead: the ML Lab panel
 auto-detects whichever is present.
 :::

@@ -25,7 +25,7 @@ export default defineConfig({
 			disable404Route: true,
 			title: 'Nexis Wiki',
 			description:
-				'Documentation for Nexis — the open-source, AI-native terminal and developer environment.',
+				'Documentation for Nexis: the open-source, AI-native terminal and developer environment.',
 			logo: {
 				src: './src/assets/nexis-logo.png',
 				alt: 'Nexis',
