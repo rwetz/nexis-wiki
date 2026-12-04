@@ -138,8 +138,38 @@ starlight-tabs [role='tabpanel'] {
   border: 1px solid var(--nx-hair);
   overflow: hidden;
 }
-.sl-markdown-content :is(th, td) { border-color: var(--nx-hair); }
-.sl-markdown-content th { background: color-mix(in oklch, var(--nx-card) 60%, transparent); }
+.sl-markdown-content :is(th, td) {
+  border: 0;
+  border-bottom: 1px solid var(--nx-hair);
+  padding: 0.7rem 1.1rem;
+  vertical-align: top;
+}
+.sl-markdown-content tr:last-child td { border-bottom: 0; }
+.sl-markdown-content th {
+  background: color-mix(in oklch, var(--nx-card) 45%, transparent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--sl-color-gray-3);
+  letter-spacing: 0;
+}
+.sl-markdown-content td:first-child { color: var(--sl-color-white); font-weight: 500; }
+.sl-markdown-content tbody tr { transition: background-color 0.25s; }
+.sl-markdown-content tbody tr:hover { background: oklch(1 0 0 / 0.025); }
+
+/* Sidebar: quiet glass pill for the current page, no coral slab. */
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover,
+.sidebar-content a[aria-current='page']:focus {
+  background: oklch(1 0 0 / 0.07);
+  color: var(--sl-color-white);
+  font-weight: 600;
+  border-radius: 0.6rem;
+  box-shadow: inset 2px 0 0 var(--nx-brand);
+}
+:root[data-theme='light'] .sidebar-content a[aria-current='page'] {
+  background: oklch(0 0 0 / 0.05);
+}
+.sidebar-content a { border-radius: 0.6rem; }
 
 .sl-markdown-content :not(pre) > code {
   background: color-mix(in oklch, var(--nx-card) 80%, transparent);
@@ -187,8 +217,12 @@ kbd {
    `@layer starlight.core` regardless of specificity. */
 @supports (height: 100dvh) {
   /* Open mobile nav / table-of-contents panel (TwoColumnContent.astro). */
-  .right-sidebar {
-    height: 100dvh;
+  /* Desktop only: below 72rem the pane is static and holds the mobile
+     "On this page" bar, so a full height here pushed every page down a screen. */
+  @media (min-width: 72rem) {
+    .right-sidebar {
+      height: 100dvh;
+    }
   }
   /* Page shell (PageFrame.astro), keeps the footer off the fold. */
   .page {
@@ -297,3 +331,6 @@ summary,
 @media (prefers-reduced-motion: reduce) {
   .docs-quick-links a { transition: none; }
 }
+
+/* Codes in a table's first column stay on one line on phones. */
+.sl-markdown-content td:first-child code { white-space: nowrap; }

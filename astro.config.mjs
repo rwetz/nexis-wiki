@@ -135,6 +135,7 @@ export default defineConfig({
 					collapsed: true,
 					items: [
 						{ label: 'Overview', slug: 'ecosystem' },
+						{ label: 'The Nexis family', slug: 'ecosystem/family' },
 						{ label: 'Epoch', slug: 'ecosystem/epoch' },
 						{ label: 'Pulse', slug: 'ecosystem/nexis-benchmark' },
 						{ label: 'Atlas', slug: 'ecosystem/nexis-dev-dashboard' },
