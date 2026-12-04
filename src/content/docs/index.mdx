@@ -1,70 +1,43 @@
 ---
-title: Nexis, AI-native terminal & dev environment
+title: Nexis Docs
 description: Documentation for Nexis, the open-source, AI-native terminal and developer environment.
 template: splash
 hero:
   title: Nexis Docs
-  tagline: Install, configure, and get more from the Nexis developer environment.
-  image:
-    file: ../../assets/nexis-logo.png
+  tagline: Install it, tune it, take it apart.
   actions:
     - text: Quick start
       link: /basics/quick-start/
       icon: right-arrow
       variant: primary
-    - text: Install Nexis
-      link: /installation/
-      icon: download
+    - text: What's new in 1.34
+      link: /releases/v1-34/
       variant: secondary
-    - text: View on GitHub
-      link: https://github.com/rwetz/Nexis
-      icon: external
-      variant: minimal
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-**Last reviewed against Nexis source:** September 9, 2026.
-
-Find the answer you need and get back to building. Search with <kbd>/</kbd> or
-<kbd>Ctrl</kbd>+<kbd>K</kbd>, or start with a task below.
-
-<div class="docs-quick-links" aria-label="Common documentation tasks">
-  <a href="/basics/quick-start/">Start in five minutes <span aria-hidden="true">→</span></a>
-  <a href="/installation/">Choose an installer <span aria-hidden="true">→</span></a>
-  <a href="/configuration/keybindings/">Find a shortcut <span aria-hidden="true">→</span></a>
-  <a href="/troubleshooting/">Fix a problem <span aria-hidden="true">→</span></a>
+<div class="docs-quick-links" aria-label="Common tasks">
+  <a href="/installation/">Install <span aria-hidden="true">→</span></a>
+  <a href="/configuration/keybindings/">Shortcuts <span aria-hidden="true">→</span></a>
+  <a href="/features/themes/">Themes and glass <span aria-hidden="true">→</span></a>
+  <a href="/troubleshooting/error-codes/">Error codes <span aria-hidden="true">→</span></a>
 </div>
 
-New to the app? Read [What is Nexis?](/basics/what-is-nexis/) before the quick start.
-
-## Browse by topic
+## Browse
 
 <CardGrid>
-	<LinkCard title="Workbench & features" href="/features/workbench-packs/" description="Terminal, editor, AI, feature packs, and tools for your workspace." />
-	<LinkCard title="Configuration" href="/configuration/settings/" description="Settings, themes, providers, and keyboard shortcuts." />
-	<LinkCard title="Architecture" href="/architecture/" description="How the terminal, AI pipeline, and security model fit together." />
-	<LinkCard title="ML Suite" href="/ml-suite/" description="Local model training and the Python and Rust engines." />
+	<LinkCard title="Features" href="/features/workbench-packs/" description="Terminal, editor, agent, Git and the workbench packs." />
+	<LinkCard title="Configuration" href="/configuration/settings/" description="Settings, themes, providers and shortcuts." />
+	<LinkCard title="Architecture" href="/architecture/" description="Terminal, AI pipeline and security model." />
+	<LinkCard title="ML Suite" href="/ml-suite/" description="Synapse, Pulse, Epoch and the Axon engine." />
 </CardGrid>
 
-## The Nexis ecosystem
-
-Atlas and Benchmark run as companion windows inside Nexis. The ML engines,
-website, wiki, and shared design package are separate projects. The
-[ecosystem overview](/ecosystem/) explains how they fit together.
+## Windows inside Nexis
 
 <CardGrid>
-	<LinkCard
-		title="Benchmark"
-		href="/ecosystem/nexis-benchmark/"
-		description="A focused Nexis companion window for ONNX and GGUF comparisons across real and simulated backends."
-	/>
-	<LinkCard
-		title="Atlas"
-		href="/ecosystem/nexis-dev-dashboard/"
-		description="A machine-wide repository list and isometric code map, built into Nexis with one shared scan and selection."
-	/>
+	<LinkCard title="Epoch" href="/ecosystem/epoch/" description="Datasets, SQL, runs and weight files." />
+	<LinkCard title="Atlas" href="/ecosystem/nexis-dev-dashboard/" description="Every repo on the machine, with health." />
+	<LinkCard title="Pulse" href="/ecosystem/nexis-benchmark/" description="ONNX and GGUF benchmarks." />
+	<LinkCard title="Axon" href="/ml-suite/axon/" description="The training engine." />
 </CardGrid>
-
-For downloads and current project status, visit [nexisdev.org](https://nexisdev.org)
-or [browse the repositories](https://github.com/rwetz?tab=repositories).

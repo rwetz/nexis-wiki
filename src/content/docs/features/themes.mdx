@@ -6,31 +6,76 @@ sidebar:
 ---
 import Screenshot from '../../../components/Screenshot.astro';
 import themesShot from '../../../assets/themes.webp';
+import glassShot from '../../../assets/glass.webp';
 
 
 Nexis is highly themeable: from the editor palette down to the terminal colors
 and the file-explorer icons.
 
-<Screenshot src={themesShot} alt="Nexis: Settings → Themes, listing the built-in palettes and the Lumen import and export buttons" caption="Settings → Themes, listing the built-in palettes and the Lumen import and export buttons." />
+<Screenshot src={themesShot} alt="Nexis Settings, Themes page with theme swatches" caption="Settings → Themes." />
 
 ## Built-in themes
 
-Nexis ships **22 built-in themes**, all with light and dark variants:
+Every built-in theme has light and dark variants and sits on one Nexis contrast
+ramp with build-enforced contrast floors.
 
 - **17 Nexis palettes:** Nexis Default, Halcyon, Meridian, Cinder, Aurelian,
   Thicket, Vermillion, Hotwire, Tangerine, Sulfur, Acid, Absinthe, Cyanotype,
-  Glacier, Ultramarine, Ultraviolet, and Synthwave.
-- **5 credited community palettes:** Tokyo Night, Catppuccin, Nord, Gruvbox,
-  and Rosé Pine.
+  Glacier, Ultramarine, Ultraviolet and Synthwave.
+- **36 gradients** (since 1.34): Violet Daybreak, Peach Sunrise, Sakura Pond,
+  Lagoon Morning, Sunflower Noon, Bamboo Light, Camellia Dusk, Orchid Twilight,
+  Star River, Glacier Sky, Candy Bloom, Champagne Haze, Peach Sunset, Blue Hour,
+  Apricot Dream, Solar Cream, Acid Lagoon, Midnight Bloom, Peacock, Electric
+  Dream, Cherry Cola, Rose Gold, Steel Sky, Tropical Punch, Volcanic, Cotton
+  Candy, Matcha Latte, Deep Ocean, Coral Reef, Lilac Haze, Desert Sand, Neon
+  Citrus, Sea Glass, Watermelon, Mango Tango and Aurora Night. Each gradient's
+  deep end becomes the surfaces and its signature colour the accent.
 
-The Nexis palettes share one generated OKLCH lightness ramp and build-enforced
-contrast floors. File-tree icons retint onto the active terminal palette, while
-brand-logo fallbacks keep their original colors.
+The community palettes (Tokyo Night, Catppuccin, Nord, Gruvbox, Rosé Pine) were
+retired in 1.33. Anyone using one moved to its nearest Nexis theme by hue.
 
-Nexis Default also has an optional rainbow hover accent under **Settings →
-Themes**. It colors eligible icon/text marks and the live AI aurora, not whole
-button surfaces. It is deliberately quiet and leaves file-type icons alone,
-since their colours say what kind of file it is.
+Nexis Default also has an optional rainbow hover accent, off by default. It
+colours eligible icon and text marks and the live AI aurora, and leaves
+file-type icons alone.
+
+## Window glass
+
+**Settings → Themes → Glass** picks a window material from five preview tiles:
+
+| Material | Look |
+| --- | --- |
+| Off | Solid windows |
+| Clear | Most see-through |
+| Regular | Balanced |
+| Frosted | Heavy blur |
+| Tinted | Mostly solid, leaning toward a colour you pick or the theme's accent |
+
+<Screenshot src={glassShot} alt="Settings, Themes page showing the five glass tiles over a violet background, with Clear selected" caption="Glass and Background in Settings → Themes." />
+
+With glass on, a main window draws one background between the title bar and the
+status bar; the sidebar, tabs, bottom panel and AI panel are panes of glass over
+it. High contrast, reduced transparency and Linux keep windows solid, and the
+page says why.
+
+## Backgrounds
+
+One picker sets the welcome screen and what the glass panes sit over.
+
+- **Ward**, the default: two rune rings turning around the heptagram, drawn as
+  coloured monospace glyphs in the theme's own colours.
+- **Dark Veil** and twenty animated React Bits backgrounds, painted in the
+  theme's accent.
+- **Background library**: **Browse more backgrounds** downloads looping ASCII
+  dioramas from [rwetz/nexis-backgrounds](https://github.com/rwetz/nexis-backgrounds).
+  A background is video, never code: each download is checked against its
+  SHA-256 before it is kept.
+- **Sidebar background**: its own choice, or **Shared**.
+
+## Overlay effects
+
+A click-through layer over the whole window, with its own **Strength**: Aurora,
+Particles, Threads, Nebula, Waves, Grid and Embers. Each takes the theme's
+colours or three of your own.
 
 ## Type
 
@@ -87,10 +132,10 @@ flowchart LR
 - Nexis never runs the Lumen scene; animation state, PTYs and credentials never
   cross the boundary. Unknown format versions are rejected.
 
-## Backgrounds
+## Background image
 
-Set a **background image** with adjustable **opacity** (0–100%) and **blur**
-(0–64 px) for a personalized workspace.
+A **background image** can sit over everything with its own **opacity**
+(0 to 100%) and **blur** (0 to 64 px).
 
 ## Icon themes
 

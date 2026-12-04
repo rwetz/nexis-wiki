@@ -12,6 +12,13 @@ import featuresShot from '../../../assets/features.webp';
 Open settings with <kbd>Ctrl+,</kbd> (<kbd>Cmd+,</kbd> on macOS). Settings are
 grouped into a few sections.
 
+## Search
+
+**Search settings** finds individual settings, not just pages: "tint" lists
+*Glass tint · Themes · Glass*, "bigger" lists *UI zoom level*. <kbd>Enter</kbd>
+or a click opens the page, scrolls the setting into view and rings it.
+<kbd>↑</kbd> and <kbd>↓</kbd> move through the results.
+
 <Screenshot src={settingsShot} alt="Nexis, Settings → General" caption="Settings → General: appearance, contrast, zoom and editor options." />
 
 ## General
@@ -19,6 +26,9 @@ grouped into a few sections.
 - **Cursor style**: bar, block, or underline, with an optional blink toggle.
 - **Font**: family, size, and letter spacing for the terminal and editor.
 - **Scrollback buffer** size.
+- **Zoom**: a slider, or **Fit to screen**, which sizes the UI as if the screen
+  were at most 2560 px wide (a 4K screen at 100% scaling gets 150%) and follows
+  the window across monitors. On for new installs.
 - **Quick Terminal** global shortcut, height, and hide-on-focus-loss behavior.
 
 ## AI
@@ -29,8 +39,8 @@ stored through the **OS keychain**, not in Nexis settings files.
 
 ## Appearance
 
-Pick a [theme](/configuration/themes/), set an icon theme, and optionally add a
-background image with adjustable opacity and blur.
+**Settings → Themes** has four parts: Theme, Glass, Background and Overlay
+effect. See [Themes & appearance](/features/themes/).
 
 ## Features
 

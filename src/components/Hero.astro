@@ -1,0 +1,126 @@
+---
+// ╔══════════════════════════════════════╗
+// ║  Ryan Wetzstein                      ║
+// ║  Nexis Wiki                          ║
+// ║  2026                                ║
+// ╚══════════════════════════════════════╝
+/**
+ * Starlight Hero override: a liquid chrome heptagram on a dark stage, the
+ * page title in a chrome sweep, and the frontmatter actions as pills.
+ * Pages that are not the splash home fall back to the stock hero.
+ */
+import Default from '@astrojs/starlight/components/Hero.astro';
+import { LinkButton } from '@astrojs/starlight/components';
+import mark from '../assets/heptagram-chrome.svg?url';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const hero = data.hero;
+const isHome = Astro.locals.starlightRoute.id === '';
+---
+
+{
+	isHome && hero ? (
+		<section class="nx-hero">
+			<div class="nx-stage" aria-hidden="true">
+				<div class="nx-halo" />
+				<img class="nx-mark" src={mark} alt="" width="320" height="320" />
+				<div class="nx-ring" />
+			</div>
+			<h1 id="_top" class="nx-title">{hero.title ?? data.title}</h1>
+			{hero.tagline && <p class="nx-tagline" set:html={hero.tagline} />}
+			{hero.actions.length > 0 && (
+				<div class="nx-actions">
+					{hero.actions.map(({ attrs, icon, link: href, text, variant }) => (
+						<LinkButton {href} {variant} icon={icon?.name} {...attrs}>
+							{text}
+						</LinkButton>
+					))}
+				</div>
+			)}
+		</section>
+	) : (
+		<Default />
+	)
+}
+
+<style>
+	.nx-hero {
+		position: relative;
+		display: grid;
+		justify-items: center;
+		text-align: center;
+		padding-block: clamp(2rem, 6vw, 4.5rem) 2rem;
+		isolation: isolate;
+	}
+	.nx-stage {
+		position: relative;
+		width: clamp(11rem, 26vw, 17rem);
+		aspect-ratio: 1;
+		display: grid;
+		place-items: center;
+		margin-bottom: 1.75rem;
+		perspective: 900px;
+	}
+	.nx-halo {
+		position: absolute;
+		inset: -40%;
+		z-index: -1;
+		background:
+			radial-gradient(closest-side, color-mix(in oklch, var(--nx-violet) 32%, transparent), transparent 72%),
+			radial-gradient(closest-side at 40% 70%, color-mix(in oklch, var(--nx-brand) 20%, transparent), transparent 70%);
+		filter: blur(10px);
+		animation: nx-breathe 9s cubic-bezier(0.32, 0.72, 0, 1) infinite alternate;
+	}
+	.nx-mark {
+		width: 100%;
+		height: auto;
+		filter: drop-shadow(0 24px 40px oklch(0 0 0 / 0.65)) drop-shadow(0 0 1px oklch(1 0 0 / 0.4));
+		animation: nx-float 12s ease-in-out infinite;
+		transform-style: preserve-3d;
+	}
+	.nx-ring {
+		position: absolute;
+		inset: 4%;
+		border-radius: 50%;
+		border: 1px solid oklch(1 0 0 / 0.07);
+		background: conic-gradient(from 0deg, transparent 0 78%, oklch(1 0 0 / 0.18) 88%, transparent 96%);
+		mask: radial-gradient(closest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+		animation: nx-spin 14s linear infinite;
+	}
+	.nx-title {
+		margin: 0;
+		font-size: clamp(2.75rem, 7vw, 5rem);
+		line-height: 0.95;
+		letter-spacing: -0.05em;
+		font-weight: 600;
+		background: linear-gradient(100deg, var(--sl-color-gray-3) 0%, var(--sl-color-white) 30%, var(--sl-color-gray-3) 45%, var(--sl-color-white) 60%, var(--sl-color-gray-2) 100%);
+		background-size: 250% 100%;
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+		animation: nx-sheen 8s cubic-bezier(0.32, 0.72, 0, 1) infinite;
+	}
+	.nx-tagline {
+		max-width: 34rem;
+		margin-top: 1rem;
+		font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+		color: var(--sl-color-gray-2);
+	}
+	.nx-actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.75rem;
+		margin-top: 2rem;
+	}
+	@keyframes nx-float {
+		0%, 100% { transform: rotateY(-14deg) rotateX(6deg) translateY(0); }
+		50% { transform: rotateY(14deg) rotateX(-4deg) translateY(-8px); }
+	}
+	@keyframes nx-spin { to { transform: rotate(1turn); } }
+	@keyframes nx-breathe { from { opacity: 0.7; transform: scale(0.95); } to { opacity: 1; transform: scale(1.05); } }
+	@keyframes nx-sheen { 0% { background-position: 100% 0; } 100% { background-position: -150% 0; } }
+	@media (prefers-reduced-motion: reduce) {
+		.nx-mark, .nx-ring, .nx-halo, .nx-title { animation: none; }
+	}
+</style>

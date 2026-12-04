@@ -55,7 +55,7 @@ first-class **WSL**. See [Installation](/installation/).
 
 A panel for training small models on your own data, powered by a local engine:
 either the Python [`nexis-ml`](/ml-suite/nexis-ml/) or the single-binary Rust
-[`nexis-ml-rs`](/ml-suite/nexis-ml-rs/). See [ML Suite](/ml-suite/).
+[Axon](/ml-suite/axon/). See [ML Suite](/ml-suite/).
 
 ## How do I report a bug or request a feature?
 

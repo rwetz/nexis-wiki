@@ -1,9 +1,12 @@
 ---
 title: Troubleshooting
+sidebar:
+  order: 1
 description: Fixes for common Nexis issues on Linux, macOS, and Windows.
 ---
 
-Common issues and their fixes. If something here doesn't help, check the
+An error with an `NX` code is explained under [Error codes](/troubleshooting/error-codes/).
+For everything else, check the
 [FAQ](/faq/) or open an issue on
 [GitHub](https://github.com/rwetz/Nexis/issues).
 

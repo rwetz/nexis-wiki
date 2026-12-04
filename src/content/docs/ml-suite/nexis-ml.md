@@ -1,7 +1,11 @@
 ---
-title: nexis-ml (Python)
+title: nexis-ml (Python, legacy)
 description: The PyTorch-based Python ML engine for the Nexis ML Lab.
 ---
+
+:::note
+Since 1.33 the Python engine is legacy. [Axon](/ml-suite/axon/) is the supported engine.
+:::
 
 `nexis-ml` is the **Python engine** for the [ML Suite](/ml-suite/): a
 hobby-grade ML tool to create, train, and inspect **small models on small data**,
@@ -38,11 +42,11 @@ checkpoint.
 
 `nexis-ml` speaks the shared **NDJSON protocol** and writes the shared **run
 store**, so its runs are interchangeable with the Rust engine
-[`nexis-ml-rs`](/ml-suite/nexis-ml-rs/). Nexis renders runs from either engine
+[Axon](/ml-suite/axon/). Nexis renders runs from either engine
 identically.
 
 :::tip[No Python?]
 If you'd rather not install a Python/PyTorch toolchain, use the single-binary
-Rust engine [`nexis-ml-rs`](/ml-suite/nexis-ml-rs/) instead: the ML Lab panel
+Rust engine [Axon](/ml-suite/axon/) instead: the ML Lab panel
 auto-detects whichever is present.
 :::
