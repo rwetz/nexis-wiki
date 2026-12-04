@@ -1,6 +1,6 @@
 ---
 title: AI panel
-description: The Nexis AI panel — 12+ providers or fully offline, multi-agent workflows, and tool approval.
+description: The Nexis AI panel, 12+ providers or fully offline, multi-agent workflows, and tool approval.
 sidebar:
   order: 3
 ---
@@ -15,12 +15,12 @@ it any time with <Kbd linux="ctrl+i" mac="cmd+i" windows="ctrl+i" />.
 
 <Screenshot src={aiShot} alt="The Nexis AI panel open over a markdown preview, showing its tool strip and new-chat card" caption="The AI panel: Chat, Queue, Refactor, Templates and Review in one tool strip, with suggested starting points on a new chat." />
 
-## Providers — or none at all
+## Providers, or none at all
 
-- **12+ cloud providers** — OpenAI, Anthropic, Google, Groq, xAI, Cerebras,
+- **12+ cloud providers**: OpenAI, Anthropic, Google, Groq, xAI, Cerebras,
   DeepSeek, Mistral, OpenRouter, Hugging Face Inference API, and any
   OpenAI-compatible endpoint.
-- **Fully offline** — LM Studio, MLX, and Ollama, with no API key required.
+- **Fully offline**: LM Studio, MLX, and Ollama, with no API key required.
 
 Configure them under **Settings → AI → Models**. See [AI providers](/configuration/ai-providers/)
 for the full list and setup. Keys are saved through the **OS keychain**, not in Nexis settings files.
@@ -28,21 +28,21 @@ for the full list and setup. Keys are saved through the **OS keychain**, not in 
 ## Agents and tools
 
 - **Multi-agent and sub-agents** with tool approval flows.
-- **Agent queue** — queue follow-up tasks while an agent runs; they execute in
+- **Agent queue**: queue follow-up tasks while an agent runs; they execute in
   order. Stop queued or running tasks from the **Activity** panel.
-- **Tool strip** — the AI window holds **Chat, Queue, Refactor, Templates and
+- **Tool strip**: the AI window holds **Chat, Queue, Refactor, Templates and
   Review**. Handing work to the agent is a tab switch in the same window, and
   Chat stays mounted underneath, so a streaming reply survives a look at the
   queue.
-- **File, shell, search, and plan tools** — governed by per-tool prompt, deny,
+- **File, shell, search, and plan tools**: governed by per-tool prompt, deny,
   allow, or read-only auto-approval policies.
-- **Custom TypeScript tools** — scaffold workspace-specific agent capabilities
+- **Custom TypeScript tools**: scaffold workspace-specific agent capabilities
   without modifying Nexis itself.
 - **Slash commands and skills**, plus **prompt templates** with `{VAR}`
   placeholder substitution.
-- **Semantic search** — embed and search codebase symbols and docs so the AI
+- **Semantic search**: embed and search codebase symbols and docs so the AI
   retrieves the right context.
-- **Voice input** — Whisper transcription via OpenAI.
+- **Voice input**: Whisper transcription via OpenAI.
 - **Auto-compaction** keeps long conversations within the context window.
 
 ## The orb
@@ -53,7 +53,7 @@ The new-chat card shows an animated **orb**, and while the agent works the
 styles follow the theme's colours (marked with a Theme chip); sixteen keep a
 signature palette.
 
-<Screenshot src={orbShot} alt="Nexis — Settings → AI → Orb" caption="Settings → AI → Orb: a live preview of each state and the gallery of 26 styles." />
+<Screenshot src={orbShot} alt="Nexis, Settings → AI → Orb" caption="Settings → AI → Orb: a live preview of each state and the gallery of 26 styles." />
 
 ```mermaid
 stateDiagram-v2
@@ -72,21 +72,21 @@ while the window is hidden or the orb is scrolled away.
 
 ## Transparency
 
-- **AI context inspector** — a panel that shows exactly what context is sent to
+- **AI context inspector**: a panel that shows exactly what context is sent to
   the model.
-- **Private terminals** — the AI cannot read their scrollback.
-- **Project memory** — drop a `NEXIS.md` in your project root and the AI
+- **Private terminals**: the AI cannot read their scrollback.
+- **Project memory**: drop a `NEXIS.md` in your project root and the AI
   remembers your conventions across sessions.
-- **Git-backed checkpoints** — revert one agent turn without discarding other
+- **Git-backed checkpoints**: revert one agent turn without discarding other
   worktree changes.
 
 ## Terminal ↔ AI
 
 - Select terminal output and click **Ask Nexis** or **Explain** to send it
   straight to the chat.
-- **Inline explain** — select any terminal output or code and click **Explain**;
+- **Inline explain**: select any terminal output or code and click **Explain**;
   the answer appears in a mini window without disrupting your flow.
-- **Explain commit** — click a commit in git history for a plain-English
+- **Explain commit**: click a commit in git history for a plain-English
   breakdown of what changed and why.
 
-The panel is **dockable** — resize, float, and snap it back to the dock.
+The panel is **dockable**: resize, float, and snap it back to the dock.

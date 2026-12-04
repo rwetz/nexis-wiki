@@ -1,6 +1,6 @@
 ---
 title: Architecture overview
-description: How Nexis is put together — the two-process Tauri model, the IPC seam between the Rust core and the webview, and how multiple windows stay in sync.
+description: How Nexis is put together, the two-process Tauri model, the IPC seam between the Rust core and the webview, and how multiple windows stay in sync.
 sidebar:
   order: 1
 ---
@@ -11,7 +11,7 @@ the app follows from that split, so it's the thing to understand first.
 
 ## The two-process model
 
-A **Rust core process** owns everything privileged — PTY sessions, the filesystem,
+A **Rust core process** owns everything privileged: PTY sessions, the filesystem,
 git, subprocesses, the OS keychain, outbound HTTP. A **webview process** renders
 the entire UI in React 19. They talk over Tauri's IPC.
 
@@ -34,9 +34,9 @@ flowchart LR
     CMD --> PTY & FS & NET & SEC
   end
 
-  BR -- "invoke() — request/response" --> CMD
-  CMD -- "Channel — streaming bytes/events" --> BR
-  CMD -- "emit() — low-volume broadcast" --> UI
+  BR -- "invoke(), request/response" --> CMD
+  CMD -- "Channel, streaming bytes/events" --> BR
+  CMD -- "emit(), low-volume broadcast" --> UI
 
   PTY -- "pipe" --> SHELL["shell process<br/>zsh · bash · pwsh · fish · cmd"]
 ```
@@ -47,18 +47,18 @@ no ambient authority: it cannot open a file, spawn a process, or make an arbitra
 network request on its own.
 
 **The Rust core holds the capabilities.** Anything privileged is a command handler.
-That concentration is deliberate — it's what makes the
+That concentration is deliberate: it's what makes the
 [security model](/architecture/security/) enforceable, because there is a finite,
 enumerable list of things the UI can ask for.
 
 ## Three ways across the seam
 
-- **`invoke()` — request/response.** The default, for anything one-shot: read a
+- **`invoke()`: request/response.** The default, for anything one-shot: read a
   file, run a git command, resize a PTY.
-- **`Channel<T>` — streaming.** Passed *as an argument* to a command, then written
+- **`Channel<T>`: streaming.** Passed *as an argument* to a command, then written
   to repeatedly by Rust. This is how PTY output reaches xterm.js and how AI tokens
   stream in. Cheap per message; used for anything high-volume.
-- **`emit()`/`listen()` — global broadcast.** Every window receives it. Reserved
+- **`emit()`/`listen()`: global broadcast.** Every window receives it. Reserved
   for low-volume signals, almost all of them cross-window state sync.
 
 ## Multiple windows
@@ -102,8 +102,8 @@ sequenceDiagram
 ## The main-thread rule
 
 **Tauri runs non-`async` commands on the main thread.** While one runs, the event
-loop is blocked: the UI freezes, and every queued IPC call — including the
-keystroke the user just typed into a terminal — waits behind it. So any command
+loop is blocked: the UI freezes, and every queued IPC call, including the
+keystroke the user just typed into a terminal: waits behind it. So any command
 that touches the filesystem, walks a directory tree, or spawns a process runs on a
 blocking-task pool instead.
 
@@ -111,10 +111,10 @@ This is the single most important thing to know before touching the backend.
 
 ## Where to go next
 
-- [Terminal internals](/architecture/terminal/) — session lifecycle, thread
+- [Terminal internals](/architecture/terminal/): session lifecycle, thread
   topology, and the renderer pool.
-- [AI pipeline](/architecture/ai-pipeline/) — what happens during one agent turn.
-- [Security model](/architecture/security/) — workspace authorization and trust
+- [AI pipeline](/architecture/ai-pipeline/): what happens during one agent turn.
+- [Security model](/architecture/security/): workspace authorization and trust
   boundaries.
 
 The canonical, always-current versions of these guides live in

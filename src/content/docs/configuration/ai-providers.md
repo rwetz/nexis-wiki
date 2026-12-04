@@ -7,7 +7,7 @@ sidebar:
 
 Configure AI under **Settings → AI → Models**. Pick a provider, paste a key (or point at a
 local endpoint), and you're set. Keys are stored in the **OS keychain** via
-Rust's `keyring` crate — they never touch disk or `localStorage`.
+Rust's `keyring` crate: they never touch disk or `localStorage`.
 
 ## Setting up
 
@@ -30,18 +30,18 @@ Rust's `keyring` crate — they never touch disk or `localStorage`.
 | OpenRouter | Yes |
 | Hugging Face | Yes (free tier available) |
 | OpenAI-compatible | Depends on endpoint |
-| LM Studio | No — local only |
-| MLX | No — local only |
-| Ollama | No — local only |
+| LM Studio | No: local only |
+| MLX | No: local only |
+| Ollama | No: local only |
 
 ## Running fully offline
 
-Point Nexis at a local server and no key is required — nothing leaves your
+Point Nexis at a local server and no key is required: nothing leaves your
 machine:
 
-- **LM Studio** — run models behind its local server.
-- **MLX** — Apple Silicon local inference.
-- **Ollama** — local model runner.
+- **LM Studio**: run models behind its local server.
+- **MLX**: Apple Silicon local inference.
+- **Ollama**: local model runner.
 
 This pairs well with the [privacy philosophy](/basics/philosophy/): local-first,
 zero telemetry, keys in the keychain.
