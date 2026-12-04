@@ -1,6 +1,6 @@
 ---
 title: Terminal internals
-description: How a keystroke becomes a byte in a shell — PTY session lifecycle, thread topology, backpressure, and the xterm.js renderer pool.
+description: How a keystroke becomes a byte in a shell, PTY session lifecycle, thread topology, backpressure, and the xterm.js renderer pool.
 sidebar:
   order: 2
 ---
@@ -25,7 +25,7 @@ sequenceDiagram
   UI->>H: create tab (cwd inherited from active tab)
   H->>B: openPty(cwd, cols, rows)
   B->>W: workspace_authorize(cwd)
-  Note right of B: MUST come first — see below
+  Note right of B: MUST come first, see below
   B->>P: pty_open(cwd, on_data: Channel, on_exit: Channel)
   P->>W: authorize_spawn_cwd(cwd)
   P->>P: take CONPTY_LIFECYCLE_LOCK (Windows)
@@ -39,7 +39,7 @@ sequenceDiagram
 
 **The authorization step is load-bearing.** Opening a PTY calls
 `authorize_spawn_cwd`, which rejects any working directory not under an authorized
-workspace root — so the frontend pre-authorizes before it asks. See
+workspace root, so the frontend pre-authorizes before it asks. See
 [workspace authorization](/architecture/security/#workspace-authorization).
 
 ## Thread topology
@@ -63,11 +63,11 @@ flowchart LR
 ```
 
 **Why a flusher at all:** reading and forwarding on the same thread would send one
-IPC message per read syscall. The flusher coalesces bursts into batches — the
+IPC message per read syscall. The flusher coalesces bursts into batches: the
 difference between a smooth `cat bigfile` and a stuttering one.
 
-**Backpressure.** The `pending` buffer is capped at 4 MiB. If xterm.js falls behind
-— a hidden pane, a firehose of output — the buffer fills and is *discarded* with a
+**Backpressure.** The `pending` buffer is capped at 4 MiB. If xterm.js falls behind:
+a hidden pane, a firehose of output: the buffer fills and is *discarded* with a
 visible `[nexis: dropped output due to backpressure]` notice. This is intentional;
 the alternative is unbounded growth and an out-of-memory crash.
 
@@ -79,7 +79,7 @@ rapid keystrokes can race).
 
 ## Shell integration
 
-A raw PTY gives you bytes. Shell integration gives you *structure* — where the
+A raw PTY gives you bytes. Shell integration gives you *structure*: where the
 prompt is, which bytes were a command versus its output, what the working directory
 is, and whether the command failed. Nexis injects a small profile script per shell
 that emits OSC escape sequences.
@@ -91,10 +91,10 @@ that emits OSC escape sequences.
 | OSC 0 / 2 | window title | live tab titles |
 | OSC 52 | clipboard | **write-only**, preference-gated |
 
-Two of these are also security boundaries — see
+Two of these are also security boundaries: see
 [terminal escape sequences](/architecture/security/#terminal-escape-sequences).
 
-**When integration is missing.** Not every shell cooperates — an unusual shell, a
+**When integration is missing.** Not every shell cooperates: an unusual shell, a
 profile that clobbers the injection, a remote session. If no marker arrives within
 about five seconds, Nexis falls back to polling the working directory directly
 (Linux only). That rescues cwd tracking; prompt navigation and the command ledger have no fallback.
@@ -107,7 +107,7 @@ OSC 133 markers are still parsed for the uses above.
 
 A naive terminal app creates one xterm.js instance per tab and keeps it forever.
 That has a measurable cost: every instance holds its scrollback buffers, a full DOM
-subtree, and a live WebGL context with its own texture atlas — for the entire
+subtree, and a live WebGL context with its own texture atlas: for the entire
 session, whether or not anyone can see it.
 
 Instead, Nexis owns a bounded set of **slots** (max 5). A slot is a real xterm.js
@@ -117,23 +117,23 @@ terminal plus its addons, *rented* to a terminal pane rather than owned by it:
 stateDiagram-v2
   [*] --> Attached: adopt(leafId)
   Attached --> Parked: leaf hidden / tab switched away
-  Parked --> Attached: adopt() — re-attaches WebGL on the spot
+  Parked --> Attached: adopt(), re-attaches WebGL on the spot
   Parked --> Reaped: SLOT_REAP_GRACE_MS (30s) elapsed
-  Reaped --> Attached: adopt() — DOM + buffers intact, WebGL re-attached
+  Reaped --> Attached: adopt(), DOM + buffers intact, WebGL re-attached
   Reaped --> Disposed: beyond WARM_PARKED_SLOTS (1)
   Disposed --> [*]
 ```
 
 The crucial decoupling: **a PTY session is not a slot.** The shell keeps running and
 its output keeps arriving regardless of whether a renderer is attached. A pane
-without a slot isn't a dead terminal — it's a live terminal nobody is looking at.
+without a slot isn't a dead terminal: it's a live terminal nobody is looking at.
 
 - **Attached.** Visible, WebGL on, receiving writes.
 - **Parked.** Not rendered, but the instance, DOM, and buffers are kept so
   re-adoption is instant. A 30-second grace timer starts.
 - **Reaped.** The slot drops its WebGL context and falls back to the DOM renderer.
   For something invisible this costs nothing perceptible, and it buys back the
-  texture atlas memory plus fewer idle GL contexts — fragile drivers raise
+  texture atlas memory plus fewer idle GL contexts: fragile drivers raise
   context-loss events roughly in proportion to how many are live.
 
 Adoption re-attaches WebGL immediately, so switching back to a long-idle tab doesn't
@@ -146,7 +146,7 @@ leave you on the slow renderer.
 
 Terminals survive app restarts. On exit, each non-private terminal's active pane is
 serialized (capped at 5000 lines) and written atomically to the cache directory. On
-restore, the snapshot load is chained into session startup **before** the PTY opens —
+restore, the snapshot load is chained into session startup **before** the PTY opens:
 that ordering is what guarantees the replayed scrollback lands ahead of the first
 byte from the new shell rather than interleaving with it.
 

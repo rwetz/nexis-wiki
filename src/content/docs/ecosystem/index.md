@@ -1,6 +1,6 @@
 ---
 title: The Nexis ecosystem
-description: Nexis is the hub for Atlas, Benchmark, SVG Studio, ML engines, and the public web properties.
+description: Nexis is the hub for Atlas, Pulse, Epoch, Vellum, Axon and the public web properties.
 ---
 
 **Nexis is the hub.** What began as a family of separate desktop apps has been
@@ -14,10 +14,11 @@ separate.
 | --- | --- |
 | [Nexis](/basics/what-is-nexis/) | The AI-native terminal and developer environment. |
 | [Atlas](/ecosystem/nexis-dev-dashboard/) | Built-in repository intelligence, opened in a dedicated Nexis companion window. |
-| [Benchmark](/ecosystem/nexis-benchmark/) | Built-in local-model comparison, opened in a dedicated Nexis companion window. |
-| [ML Lab](/ml-suite/) | A Nexis workbench, opened in its own window and driven by a local engine. |
-| [nexis-ml](/ml-suite/nexis-ml/) | Optional Python/PyTorch training engine. |
-| [nexis-ml-rs](/ml-suite/nexis-ml-rs/) | Default Python-free training engine. |
+| [Pulse](/ecosystem/nexis-benchmark/) | Built-in local-model comparison, opened in a dedicated Nexis companion window. |
+| [Epoch](/ecosystem/epoch/) | Datasets, SQL and run history, opened as a Nexis window since 1.33. |
+| [Synapse](/ml-suite/) | A Nexis workbench, opened in its own window and driven by a local engine. |
+| [nexis-ml](/ml-suite/nexis-ml/) | Legacy Python/PyTorch training engine. |
+| [Axon](/ml-suite/axon/) | The training engine behind Synapse and Pulse. |
 | [nexisdev.org](https://nexisdev.org) | The marketing site. |
 | [This wiki](https://github.com/rwetz/nexis-wiki) | User documentation at `wiki.nexisdev.org`. |
 | [nexis-showcase-video](https://github.com/rwetz/nexis-showcase-video) | HyperFrames source for the looping product tour on nexisdev.org, built from real app screenshots. |
@@ -32,12 +33,12 @@ original work.
 - **Atlas** runs one native libgit2 scan and feeds both a dense repository list
   and an isometric code map. Opening a repo routes back into the main Nexis
   workspace or a terminal tab instead of launching another application.
-- **Benchmark** compares model/backend cells with live streaming results. It
+- **Pulse** compares model/backend cells with live streaming results. It
   uses CPU-only ONNX Runtime in-process, a located `llama-bench` for GGUF, the
-  same managed nexis-ml engine as ML Lab, or an explicitly labelled simulator.
-- **ML Lab** and **Benchmark** share engine discovery so they cannot silently
-  measure different nexis-ml binaries.
-- **SVG Studio**, Web Dev tools, System Monitor, Command History, and the other
+  same managed Axon engine as Synapse, or an explicitly labelled simulator.
+- **Synapse** and **Pulse** share engine discovery so they cannot silently
+  measure different Axon binaries.
+- **Vellum** (SVG), **Portal** (web), **Quill** (documents), System Monitor, Command History, and the other
   workbenches ship in the main binary and are exposed through feature packs.
 
 ## Shared principles
@@ -51,7 +52,10 @@ original work.
 
 ## Where to go next
 
+- [The Nexis family](/ecosystem/family/)
+
 - [Workbench & feature packs](/features/workbench-packs/)
 - [Atlas](/ecosystem/nexis-dev-dashboard/)
-- [Benchmark](/ecosystem/nexis-benchmark/)
+- [Pulse](/ecosystem/nexis-benchmark/)
+- [Epoch](/ecosystem/epoch/)
 - [ML Suite](/ml-suite/)

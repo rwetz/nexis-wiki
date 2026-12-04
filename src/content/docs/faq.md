@@ -17,7 +17,7 @@ and native, but no longer sacrifices useful capabilities to a fixed size target.
 
 ## Is it free and open source?
 
-Yes — Nexis is released under the **Apache-2.0** license. It builds on the
+Yes: Nexis is released under the **Apache-2.0** license. It builds on the
 open-source [terax-ai](https://github.com/crynta/terax-ai) project.
 
 ## Does Nexis send my data anywhere?
@@ -53,9 +53,9 @@ first-class **WSL**. See [Installation](/installation/).
 
 ## What is the ML Lab?
 
-A panel for training small models on your own data, powered by a local engine —
+A panel for training small models on your own data, powered by a local engine:
 either the Python [`nexis-ml`](/ml-suite/nexis-ml/) or the single-binary Rust
-[`nexis-ml-rs`](/ml-suite/nexis-ml-rs/). See [ML Suite](/ml-suite/).
+[Axon](/ml-suite/axon/). See [ML Suite](/ml-suite/).
 
 ## How do I report a bug or request a feature?
 

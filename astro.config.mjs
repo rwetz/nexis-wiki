@@ -10,6 +10,10 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
 	site: 'https://wiki.nexisdev.org',
 
+	redirects: {
+		'/ml-suite/nexis-ml-rs': '/ml-suite/axon/',
+	},
+
 	integrations: [
 		// Renders ```mermaid fences in the architecture docs. Must come before
 		// starlight so it transforms the code fences first.
@@ -23,14 +27,14 @@ export default defineConfig({
 		}),
 		starlight({
 			disable404Route: true,
-			title: 'Nexis Wiki',
+			title: 'Nexis',
 			description:
-				'Documentation for Nexis — the open-source, AI-native terminal and developer environment.',
+				'Documentation for Nexis: the open-source, AI-native terminal and developer environment.',
 			logo: {
-				src: './src/assets/nexis-logo.png',
+				src: './src/assets/heptagram-chrome.svg',
 				alt: 'Nexis',
 			},
-			favicon: '/favicon.png',
+			favicon: '/favicon.svg',
 			social: [
 				{ icon: 'github', label: 'Nexis on GitHub', href: 'https://github.com/rwetz/Nexis' },
 			],
@@ -48,6 +52,7 @@ export default defineConfig({
 			// Adds the sidebar collapse toggle to the header.
 			components: {
 				SocialIcons: './src/components/SocialIcons.astro',
+				Hero: './src/components/Hero.astro',
 			},
 			head: [
 				{ tag: 'meta', attrs: { name: 'referrer', content: 'strict-origin-when-cross-origin' } },
@@ -72,7 +77,11 @@ export default defineConfig({
 			sidebar: [
 				{ label: 'Documentation home', link: '/' },
 				// Cross-link back to the marketing site (nexisdev.org).
-				{ label: '← Back to nexisdev.org', link: 'https://nexisdev.org' },
+				{ label: 'nexisdev.org', link: 'https://nexisdev.org' },
+				{
+					label: 'Release notes',
+					items: [{ autogenerate: { directory: 'releases' } }],
+				},
 				{
 					label: 'Basics',
 					items: [
@@ -117,8 +126,8 @@ export default defineConfig({
 					collapsed: true,
 					items: [
 						{ label: 'Overview', slug: 'ml-suite' },
-						{ label: 'nexis-ml (Python)', slug: 'ml-suite/nexis-ml' },
-						{ label: 'nexis-ml-rs (Rust)', slug: 'ml-suite/nexis-ml-rs' },
+						{ label: 'Axon', slug: 'ml-suite/axon' },
+						{ label: 'nexis-ml (legacy)', slug: 'ml-suite/nexis-ml' },
 					],
 				},
 				{
@@ -126,7 +135,9 @@ export default defineConfig({
 					collapsed: true,
 					items: [
 						{ label: 'Overview', slug: 'ecosystem' },
-						{ label: 'Benchmark', slug: 'ecosystem/nexis-benchmark' },
+						{ label: 'The Nexis family', slug: 'ecosystem/family' },
+						{ label: 'Epoch', slug: 'ecosystem/epoch' },
+						{ label: 'Pulse', slug: 'ecosystem/nexis-benchmark' },
 						{ label: 'Atlas', slug: 'ecosystem/nexis-dev-dashboard' },
 					],
 				},

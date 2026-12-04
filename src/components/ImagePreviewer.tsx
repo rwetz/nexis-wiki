@@ -14,7 +14,7 @@ interface Props {
 /**
  * A lightweight lightbox: open a full-screen preview of a screenshot.
  *
- * On a phone, fitting the image to the viewport would be pointless — the
+ * On a phone, fitting the image to the viewport would be pointless: the
  * thumbnail already spans the full content column, so a "zoomed" copy comes out
  * roughly the same size. Instead, narrow screens get the image at its natural
  * width inside a pannable, pinch-zoomable surface, so the fine detail in a
@@ -101,7 +101,7 @@ export default function ImagePreviewer({ src, alt, caption, width, height }: Pro
 			{/* Portalled to <body>: the overlay lives inside `.sl-markdown-content`,
 			    whose ancestors form a stacking context, so a plain fixed child gets
 			    trapped *under* Starlight's fixed header no matter how high its
-			    z-index goes — the header would cover the image and swallow taps on
+			    z-index goes: the header would cover the image and swallow taps on
 			    the close button. */}
 			{open
 				? createPortal(

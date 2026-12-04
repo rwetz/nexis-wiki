@@ -1,17 +1,17 @@
 ---
-title: Benchmark
+title: Pulse
 description: The Nexis companion window for comparing ONNX and GGUF models across inference and training backends.
 ---
 import Screenshot from '../../../components/Screenshot.astro';
 import benchmarkShot from '../../../assets/benchmark.webp';
 
 
-**Benchmark is built into Nexis.** Its labelled title-bar launcher opens or
+**Pulse is built into Nexis.** It was called Benchmark until 1.32. Its labelled title-bar launcher opens or
 focuses one dedicated companion window with a responsive setup board, run plan,
-live result matrix, and comparison charts. It is part of the **ML Lab** pack and
+live result matrix, and comparison charts. It is part of the **Machine Learning** pack and
 the **AI / ML** and **Everything** presets.
 
-<Screenshot src={benchmarkShot} alt="Nexis — Benchmark" caption="Benchmark: pick models, engines and a workload, then run the comparison." />
+<Screenshot src={benchmarkShot} alt="Nexis, Pulse" caption="Pulse: pick models, engines and a workload, then run the comparison." />
 
 The historical standalone repository is archived; its Git history now lives in
 the main Nexis repository.
@@ -22,7 +22,7 @@ the main Nexis repository.
 | --- | --- |
 | ONNX Runtime | Real CPU inference through the linked `ort` runtime. |
 | llama.cpp | Real GGUF inference through a `llama-bench` binary you locate. |
-| nexis-ml-rs | Real training throughput on a standardized workload. |
+| Axon | Real training throughput on a standardized workload. |
 | Simulated | Synthetic metrics for unsupported combinations and UI testing. |
 
 Every result carries a **real** or **sim** badge plus a note explaining what was

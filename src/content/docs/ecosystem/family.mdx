@@ -1,0 +1,58 @@
+---
+title: The Nexis family
+description: The projects around Nexis, from the design system to the background library.
+sidebar:
+  order: 1
+---
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+Nexis is the hub. These projects ship alongside it, each in its own public
+repository.
+
+## Inside Nexis
+
+Windows that open from the Nexis title bar. Nothing extra to install.
+
+<CardGrid>
+	<LinkCard title="Epoch" href="/ecosystem/epoch/" description="Datasets with DuckDB and SQL, training runs and weight files." />
+	<LinkCard title="Atlas" href="/ecosystem/nexis-dev-dashboard/" description="Every Git repo on your machine, as a list and an isometric map." />
+	<LinkCard title="Pulse" href="/ecosystem/nexis-benchmark/" description="Benchmark ONNX and GGUF models across engines." />
+	<LinkCard title="Synapse" href="/ml-suite/" description="Train small models on your own spreadsheets and images." />
+</CardGrid>
+
+Vellum (SVG), Portal (web), and Quill (documents) open the same way. See
+[Workbench & feature packs](/features/workbench-packs/).
+
+## Engines and libraries
+
+Pieces Nexis downloads or builds on.
+
+<CardGrid>
+	<LinkCard title="Axon" href="https://github.com/rwetz/axon" description="The single-binary Rust engine that trains and serves models for Synapse and Pulse." />
+	<LinkCard title="Nexis Design" href="https://github.com/rwetz/nexis-design" description="The design system: OKLCH tokens, themes, about 70 React components, window chrome and app templates." />
+	<LinkCard title="Backgrounds" href="https://github.com/rwetz/nexis-backgrounds" description="The welcome-screen library behind Browse more backgrounds. Every background is a checked video loop." />
+	<LinkCard title="Press shaders" href="https://github.com/rwetz/press-shaders" description="Print-effect shaders for photos, stored as data: a JSON manifest plus a GLSL body." />
+</CardGrid>
+
+## Standalone apps
+
+Built on Nexis Design, run on their own.
+
+<CardGrid>
+	<LinkCard title="Nexis Epoch" href="https://github.com/rwetz/nexis-epoch" description="The standalone build of Epoch, a local research studio for your own models and data." />
+	<LinkCard title="Nexis Lens" href="https://github.com/rwetz/nexis-lens" description="Present code, Git diffs and Markdown, with hand gestures as an extra layer." />
+</CardGrid>
+
+## Art and media
+
+<CardGrid>
+	<LinkCard title="Occult dioramas" href="https://github.com/rwetz/occult-dioramas" description="Tilt-shift ASCII miniatures and the Nexis brand kit. Renders the background loops." />
+	<LinkCard title="Showcase video" href="https://github.com/rwetz/nexis-showcase-video" description="Source for the product tour, built from real screenshots." />
+</CardGrid>
+
+## The web
+
+<CardGrid>
+	<LinkCard title="nexisdev.org" href="https://nexisdev.org" description="The product site." />
+	<LinkCard title="This wiki" href="https://github.com/rwetz/nexis-wiki" description="Source for wiki.nexisdev.org." />
+</CardGrid>

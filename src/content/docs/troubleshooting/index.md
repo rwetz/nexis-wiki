@@ -1,9 +1,12 @@
 ---
 title: Troubleshooting
+sidebar:
+  order: 1
 description: Fixes for common Nexis issues on Linux, macOS, and Windows.
 ---
 
-Common issues and their fixes. If something here doesn't help, check the
+An error with an `NX` code is explained under [Error codes](/troubleshooting/error-codes/).
+For everything else, check the
 [FAQ](/faq/) or open an issue on
 [GitHub](https://github.com/rwetz/Nexis/issues).
 
@@ -51,13 +54,13 @@ Install PowerShell 7+ if you want `pwsh` to be picked first.
 
 ### The AI panel can't reach my model
 
-- **Cloud provider** — confirm the key is set under **Settings → AI → Models** and the
+- **Cloud provider**: confirm the key is set under **Settings → AI → Models** and the
   provider is selected. Keys live in the OS keychain.
-- **Local model** — check that LM Studio / MLX / Ollama is running and that the
+- **Local model**: check that LM Studio / MLX / Ollama is running and that the
   endpoint URL in settings matches. See [AI providers](/configuration/ai-providers/).
 
 ## Crashes
 
-Nexis wraps each pane in a **React error boundary** — if one pane's render
+Nexis wraps each pane in a **React error boundary**: if one pane's render
 crashes, the rest of the UI stays live and the failed pane shows a **Try again**
 reset. If crashes persist, please file an issue with the details.

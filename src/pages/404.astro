@@ -4,9 +4,8 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 
 <StarlightPage frontmatter={{ title: 'Page not found', description: 'The requested Nexis wiki page could not be found.', template: 'splash', pagefind: false, head: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex' } }] }}>
   <div class="missing-page">
-    <p class="eyebrow">404 / PAGE NOT FOUND</p>
-    <h2>That page isn't here.</h2>
-    <p>Try the docs homepage, search, or the quick start.</p>
+    <p class="eyebrow">404</p>
+    <h2>Not here.</h2>
     <div class="actions">
       <a href="/">Docs home</a>
       <a href="/basics/quick-start/">Quick start</a>

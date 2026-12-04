@@ -3,14 +3,14 @@
  * Header button that reveals the site nav. It has two modes, because Starlight
  * gives its two page templates very different layouts:
  *
- *   doc pages    — a real `.sidebar-pane` column exists. The button collapses
+ *   doc pages: a real `.sidebar-pane` column exists. The button collapses
  *                  it, handing its 300px back to the content column (nice for
  *                  the wide Mermaid diagrams in Architecture). State lives in
  *                  `data-sidebar-collapsed` on <html>, persisted to
  *                  localStorage, applied pre-paint by the inline head script in
  *                  astro.config.mjs so the layout doesn't flash.
  *
- *   splash pages — the homepage. Starlight renders NO sidebar here at all, so
+ *   splash pages: the homepage. Starlight renders NO sidebar here at all, so
  *                  there is nothing to collapse. Instead we render our own
  *                  drawer from the same sidebar data and slide it over the
  *                  content, leaving the full-bleed landing layout untouched.
@@ -137,7 +137,7 @@ const isSplash = entry.data.template === 'splash';
 	}
 
 	/* `hidden` wins over the transition states so the drawer is inert when
-	   closed — a bare `transform` would leave it focusable off-screen. */
+	   closed: a bare `transform` would leave it focusable off-screen. */
 	.nav-drawer[hidden],
 	.nav-drawer-backdrop[hidden] {
 		display: none;
@@ -194,7 +194,7 @@ const isSplash = entry.data.template === 'splash';
 			try {
 				localStorage.setItem(KEY, collapsed ? '0' : '1');
 			} catch {
-				// Private mode / storage disabled — still works for this page.
+				// Private mode / storage disabled: still works for this page.
 			}
 			sync();
 			// Mermaid sizes to its container; nudge anything width-sensitive.

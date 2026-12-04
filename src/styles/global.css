@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------ */
-/*  Nexis wiki — global styles                                         */
+/*  Nexis wiki: global styles                                          */
 /*  Self-hosted fonts (Fontsource) + Tailwind v4 wired into Starlight   */
 /*  via @astrojs/starlight-tailwind, then the Nexis brand theme.        */
 /* ------------------------------------------------------------------ */
@@ -7,93 +7,203 @@
 /* Layer order must be declared before the imports below. */
 @layer base, starlight, theme, components, utilities;
 
-/* Self-hosted variable fonts (Inter body, JetBrains Mono code). */
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/jetbrains-mono';
+/* Self-hosted variable fonts: Geist for text, Geist Mono for code. */
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
 
 /* Tailwind, bridged into Starlight's own cascade layers. */
 @import '@astrojs/starlight-tailwind';
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
 
-/* Expose the Nexis brand orange as a Tailwind color utility. */
 @theme {
-  --color-nexis: #f54e00;
-  --color-nexis-active: #d04200;
+  --color-nexis: oklch(0.72 0.15 35);
+  --color-nexis-violet: oklch(0.47 0.27 280);
 }
 
 /* ------------------------------------------------------------------ */
-/*  Nexis brand theme — dark is the default (matches the app + logo).  */
-/*  Warm charcoal grays bottoming out at the Nexis ink (#26251e);      */
-/*  accent is the scarce Nexis orange (#f54e00).                       */
+/*  Nexis Default, dark first. Cool graphite neutrals, one coral       */
+/*  accent, one violet for depth. No rainbow.                          */
 /* ------------------------------------------------------------------ */
 :root {
-  /* Accent ramp (orange) */
-  --sl-color-accent-low: #4a1600;
-  --sl-color-accent: #f54e00;
-  --sl-color-accent-high: #ffc4a3;
+  --nx-bg: oklch(0.148 0.004 228.8);
+  --nx-raised: oklch(0.185 0.006 226);
+  --nx-card: oklch(0.218 0.008 223.9);
+  --nx-brand: oklch(0.72 0.15 35);
+  --nx-violet: oklch(0.47 0.27 280);
+  --nx-glass: color-mix(in oklch, var(--nx-raised) 62%, transparent);
+  --nx-hair: oklch(1 0 0 / 0.08);
 
-  /* Warm neutral ramp — light text → dark surface */
-  --sl-color-white: #faf9f6;
-  --sl-color-gray-1: #ecebe4;
-  --sl-color-gray-2: #c5c2b8;
-  --sl-color-gray-3: #918d80;
-  --sl-color-gray-4: #57544c;
-  --sl-color-gray-5: #34332c;
-  --sl-color-gray-6: #26251e;
-  --sl-color-black: #1a1914;
+  --sl-color-accent-low: oklch(0.3 0.07 35);
+  --sl-color-accent: var(--nx-brand);
+  --sl-color-accent-high: oklch(0.88 0.07 35);
 
-  /* Brand fonts */
-  --sl-font: 'Inter Variable', ui-sans-serif, system-ui, -apple-system,
+  --sl-color-white: oklch(0.987 0.002 197.1);
+  --sl-color-gray-1: oklch(0.93 0.004 210);
+  --sl-color-gray-2: oklch(0.872 0.007 219.6);
+  --sl-color-gray-3: oklch(0.723 0.014 214.4);
+  --sl-color-gray-4: oklch(0.56 0.021 213.5);
+  --sl-color-gray-5: oklch(0.3 0.01 222);
+  --sl-color-gray-6: var(--nx-card);
+  --sl-color-black: var(--nx-bg);
+  --sl-color-bg-nav: var(--nx-glass);
+  --sl-color-bg-sidebar: var(--nx-bg);
+  --sl-color-hairline: var(--nx-hair);
+  --sl-color-hairline-shade: oklch(0 0 0 / 0.4);
+
+  --sl-font: 'Geist Variable', ui-sans-serif, system-ui, -apple-system,
     'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --sl-font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code',
-    'Source Code Pro', Menlo, Consolas, monospace;
+  --sl-font-mono: 'Geist Mono Variable', ui-monospace, 'Cascadia Code',
+    Menlo, Consolas, monospace;
 }
 
-/* Light mode — warm cream canvas (#f7f7f4) with warm-ink text (#26251e). */
 :root[data-theme='light'] {
-  --sl-color-accent-low: #ffd8c4;
-  --sl-color-accent: #d84400;
-  --sl-color-accent-high: #5e1c00;
+  --nx-bg: oklch(0.985 0.002 220);
+  --nx-raised: oklch(0.965 0.004 220);
+  --nx-card: oklch(0.94 0.006 220);
+  --nx-brand: oklch(0.6 0.16 35);
+  --nx-glass: color-mix(in oklch, var(--nx-bg) 70%, transparent);
+  --nx-hair: oklch(0 0 0 / 0.08);
 
-  --sl-color-white: #26251e;
-  --sl-color-gray-1: #34332c;
-  --sl-color-gray-2: #57544c;
-  --sl-color-gray-3: #807d72;
-  --sl-color-gray-4: #a09c92;
-  --sl-color-gray-5: #cfcdc4;
-  --sl-color-gray-6: #e6e5e0;
-  --sl-color-gray-7: #efeee8;
-  --sl-color-black: #f7f7f4;
+  --sl-color-accent-low: oklch(0.93 0.04 35);
+  --sl-color-accent: var(--nx-brand);
+  --sl-color-accent-high: oklch(0.38 0.1 35);
+
+  --sl-color-white: oklch(0.18 0.006 228);
+  --sl-color-gray-1: oklch(0.25 0.008 225);
+  --sl-color-gray-2: oklch(0.36 0.01 222);
+  --sl-color-gray-3: oklch(0.5 0.014 218);
+  --sl-color-gray-4: oklch(0.64 0.014 216);
+  --sl-color-gray-5: oklch(0.86 0.006 220);
+  --sl-color-gray-6: var(--nx-card);
+  --sl-color-gray-7: var(--nx-raised);
+  --sl-color-black: var(--nx-bg);
 }
 
 /* ------------------------------------------------------------------ */
-/*  Small brand touches                                                */
+/*  Surfaces: frosted header and glass cards                           */
 /* ------------------------------------------------------------------ */
+.header {
+  background: var(--nx-glass);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border-bottom: 1px solid var(--nx-hair);
+}
 
-/* Slightly tighter, more editorial display headings (Nexis voice). */
+body {
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, color-mix(in oklch, var(--nx-violet) 10%, transparent), transparent 70%),
+    var(--nx-bg);
+  background-attachment: fixed;
+}
+
 .sl-markdown-content h1,
 .sl-markdown-content h2,
 h1#_top,
 .hero h1 {
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+.sl-markdown-content h2 { letter-spacing: -0.025em; }
+
+.site-title { gap: 0.6rem; font-weight: 600; letter-spacing: -0.02em; color: var(--sl-color-white); }
+.site-title img { width: 1.7rem; height: auto; }
+
+.card,
+.sl-link-card,
+.sl-markdown-content table,
+.expressive-code .frame,
+starlight-tabs [role='tabpanel'] {
+  border-radius: 1rem;
+}
+.sl-link-card,
+.card {
+  background: color-mix(in oklch, var(--nx-card) 55%, transparent);
+  border: 1px solid var(--nx-hair);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.05);
+  backdrop-filter: blur(10px);
+  transition: border-color 0.4s cubic-bezier(0.32, 0.72, 0, 1), transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.sl-link-card:hover {
+  border-color: color-mix(in oklch, var(--nx-brand) 55%, transparent);
+  transform: translateY(-2px);
+  background: color-mix(in oklch, var(--nx-card) 70%, transparent);
 }
 
-/* Site title/logo sizing in the header. */
-.site-title img {
-  border-radius: 8px;
+.sl-markdown-content table {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--nx-hair);
+  overflow: hidden;
+}
+.sl-markdown-content :is(th, td) {
+  border: 0;
+  border-bottom: 1px solid var(--nx-hair);
+  padding: 0.7rem 1.1rem;
+  vertical-align: top;
+}
+.sl-markdown-content tr:last-child td { border-bottom: 0; }
+.sl-markdown-content th {
+  background: color-mix(in oklch, var(--nx-card) 45%, transparent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--sl-color-gray-3);
+  letter-spacing: 0;
+}
+.sl-markdown-content td:first-child { color: var(--sl-color-white); font-weight: 500; }
+.sl-markdown-content tbody tr { transition: background-color 0.25s; }
+.sl-markdown-content tbody tr:hover { background: oklch(1 0 0 / 0.025); }
+
+/* Sidebar: quiet glass pill for the current page, no coral slab. */
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover,
+.sidebar-content a[aria-current='page']:focus {
+  background: oklch(1 0 0 / 0.07);
+  color: var(--sl-color-white);
+  font-weight: 600;
+  border-radius: 0.6rem;
+  box-shadow: inset 2px 0 0 var(--nx-brand);
+}
+:root[data-theme='light'] .sidebar-content a[aria-current='page'] {
+  background: oklch(0 0 0 / 0.05);
+}
+.sidebar-content a { border-radius: 0.6rem; }
+
+.sl-markdown-content :not(pre) > code {
+  background: color-mix(in oklch, var(--nx-card) 80%, transparent);
+  border: 1px solid var(--nx-hair);
+  border-radius: 0.35rem;
+  padding: 0.05em 0.35em;
 }
 
-/* Hero splash: give the big logo a subtle rounded frame like the app icon. */
-.hero img {
-  border-radius: 22%;
+kbd {
+  font-family: var(--sl-font-mono);
+  font-size: 0.85em;
+  padding: 0.1em 0.45em;
+  border-radius: 0.35rem;
+  border: 1px solid var(--nx-hair);
+  border-bottom-width: 2px;
+  background: var(--nx-card);
 }
 
-/* Keep the entry points visible without requiring a full-screen splash scroll. */
-@media (min-width: 50rem) {
-  .hero { padding-block: 2rem 1rem; }
-  .hero > img { width: min(100%, 11rem); }
+/* Primary buttons: island pill with a nested arrow, like nexisdev.org. */
+.sl-link-button.primary {
+  background: var(--sl-color-white);
+  color: var(--nx-bg);
+  border: 0;
+  border-radius: 999px;
+  padding-inline: 1.3rem;
 }
+.sl-link-button.secondary {
+  border-radius: 999px;
+  background: var(--nx-glass);
+  border: 1px solid var(--nx-hair);
+  backdrop-filter: blur(12px);
+}
+
+::selection { background: color-mix(in oklch, var(--nx-brand) 40%, transparent); }
 
 /* ------------------------------------------------------------------ */
 /*  Mobile / touch fixes                                               */
@@ -107,17 +217,21 @@ h1#_top,
    `@layer starlight.core` regardless of specificity. */
 @supports (height: 100dvh) {
   /* Open mobile nav / table-of-contents panel (TwoColumnContent.astro). */
-  .right-sidebar {
-    height: 100dvh;
+  /* Desktop only: below 72rem the pane is static and holds the mobile
+     "On this page" bar, so a full height here pushed every page down a screen. */
+  @media (min-width: 72rem) {
+    .right-sidebar {
+      height: 100dvh;
+    }
   }
-  /* Page shell (PageFrame.astro) — keeps the footer off the fold. */
+  /* Page shell (PageFrame.astro), keeps the footer off the fold. */
   .page {
     min-height: 100dvh;
   }
 }
 
 /* Kill the ~300ms tap delay and the grey flash Safari/Chrome paint over
-   tapped controls — both read as lag on a phone. */
+   tapped controls, both read as lag on a phone. */
 a,
 button,
 summary,
@@ -129,7 +243,7 @@ summary,
 /* ── Collapsible sidebar ───────────────────────────────────────────────────
    The header toggle (src/components/SidebarToggle.astro) sets
    `data-sidebar-collapsed` on <html>. Hiding the sidebar pane hands its 300px
-   back to the content column, which matters most on the architecture pages —
+   back to the content column, which matters most on the architecture pages:
    the wide Mermaid flowcharts otherwise scale down to ~0.3x and go unreadable.
 
    Scoped to the desktop breakpoint on purpose: below 50rem the sidebar pane is
@@ -146,7 +260,7 @@ summary,
 
      Zeroing that gutter entirely reclaims the most width, but drops the column
      to 24px from the window edge while the table of contents still occupies
-     ~400px on the right — badly lopsided, and it reads as a broken layout
+     ~400px on the right, badly lopsided, and it reads as a broken layout
      rather than a roomier one. Keeping a partial gutter hands back most of the
      space while leaving the column visibly inset.
 
@@ -156,7 +270,7 @@ summary,
        render no sidebar and Starlight already zeroes the gutter there. Without
        the gate the toggle shoves splash content sideways with no sidebar to
        show for it.
-     - The `:has()` goes on `.page`, not `.main-frame` — `.sidebar-pane` sits in
+     - The `:has()` goes on `.page`, not `.main-frame`, `.sidebar-pane` sits in
        a sibling `.sidebar` wrapper, so `.main-frame:has(.sidebar-pane)` never
        matches and the rule silently does nothing. */
   html[data-sidebar-collapsed] .page:has(.sidebar-pane) .main-frame {
@@ -183,7 +297,7 @@ summary,
 /* Direct routes to common tasks without adding a client-side island. */
 .docs-quick-links {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: .65rem;
   margin: 1.4rem 0 2.25rem;
 }
@@ -193,23 +307,30 @@ summary,
   justify-content: space-between;
   gap: 1rem;
   padding: .9rem 1rem;
-  border: 1px solid var(--sl-color-hairline);
-  border-radius: .65rem;
+  border: 1px solid var(--nx-hair);
+  border-radius: 1rem;
   color: var(--sl-color-text);
-  background: var(--sl-color-bg-nav);
+  background: color-mix(in oklch, var(--nx-card) 55%, transparent);
+  backdrop-filter: blur(10px);
   font-weight: 600;
   text-decoration: none;
   transition: border-color .15s ease, background-color .15s ease;
 }
 .docs-quick-links a:hover,
 .docs-quick-links a:focus-visible {
-  border-color: var(--sl-color-accent);
-  background: var(--sl-color-accent-low);
+  border-color: color-mix(in oklch, var(--nx-brand) 55%, transparent);
+  background: color-mix(in oklch, var(--nx-card) 75%, transparent);
 }
 .docs-quick-links span { color: var(--sl-color-text-accent); }
-@media (max-width: 38rem) {
+@media (max-width: 56rem) {
+  .docs-quick-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 34rem) {
   .docs-quick-links { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .docs-quick-links a { transition: none; }
 }
+
+/* Codes in a table's first column stay on one line on phones. */
+.sl-markdown-content td:first-child code { white-space: nowrap; }

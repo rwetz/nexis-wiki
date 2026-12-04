@@ -21,17 +21,17 @@ Nexis includes an **auto-updater**, so once installed it can keep itself current
 
 ## Platform guides
 
-- [Linux](/installation/linux/) — packages, the AppImage, and the AUR.
-- [macOS](/installation/macos/) — the `.dmg` and Gatekeeper notes.
-- [Windows & WSL](/installation/windows/) — installers, SmartScreen, and WSL.
+- [Linux](/installation/linux/): packages, the AppImage, and the AUR.
+- [macOS](/installation/macos/): the `.dmg` and Gatekeeper notes.
+- [Windows & WSL](/installation/windows/): installers, SmartScreen, and WSL.
 
 ## Building from source
 
 Nexis is a Tauri 2 app. To build it yourself you'll need:
 
-- **Rust** (stable) — install via [rustup](https://rustup.rs).
+- **Rust** (stable), install via [rustup](https://rustup.rs).
 - **Node 22+** and **[pnpm](https://pnpm.io) 11+**.
-- Your platform's **Tauri prerequisites** — see the
+- Your platform's **Tauri prerequisites**: see the
   [Tauri prerequisites guide](https://tauri.app/start/prerequisites/).
 
 ```bash

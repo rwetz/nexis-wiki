@@ -18,8 +18,27 @@ repositories are archived; their histories were retained in Nexis.
 - **Map:** repositories become plots and source files become buildings. Height
   represents lines of code; color distinguishes languages and responds to the
   active Nexis theme.
-- **Project intelligence:** measured source-line totals and density plus clearly
-  labelled, playful solo-effort and coffee estimates. These are not schedules.
+- **Project intelligence:** one number (lines), files and size, then branch,
+  average file, last commit and working tree.
+
+## Repo health
+
+Since 1.33 every repo in the scan also reports what a status pass cannot see:
+
+| Signal | What counts |
+| --- | --- |
+| Stale branches | *Merged* into the default branch, *upstream gone*, or *inactive* for `stale_branch_days` |
+| Worktrees | Linked worktrees per repo |
+| Pull requests | Open PRs on github.com through your own `gh` login, split into Dependabot and everyone else |
+
+The list gains a **Health** column and a **Needs attention** filter; the map
+plants a warning flag on each plot with something to tidy. Nothing is fetched,
+and Atlas never reads or stores a token.
+
+| `atlas.toml` key | Default |
+| --- | --- |
+| `stale_branch_days` | `30` |
+| `github_prs` | `true` |
 
 Selecting a repository in either view selects it in the other. Atlas can open
 the repository as the main workspace, open a terminal tab there, or open its

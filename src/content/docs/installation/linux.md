@@ -23,7 +23,7 @@ sudo dnf install ./nexis-*.x86_64.rpm
 
 ## AppImage
 
-The AppImage is a single portable file — no installation required:
+The AppImage is a single portable file, no installation required:
 
 ```bash
 chmod +x Nexis-*.AppImage
@@ -48,7 +48,7 @@ yay -S nexis
 
 ## Troubleshooting
 
-- **Wayland rendering glitches** — try launching with
+- **Wayland rendering glitches**: try launching with
   `WEBKIT_DISABLE_DMABUF_RENDERER=1`.
 - On desktop Linux, the `.deb` / `.rpm` builds are usually smoother than the
   AppImage.
