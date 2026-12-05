@@ -21,8 +21,25 @@ export default defineConfig({
 			// Follows Starlight's `data-theme` on <html>, so diagrams flip with the
 			// site's light/dark toggle.
 			autoTheme: true,
+			// Colours come from src/styles/global.css (the `.mermaid` block), so
+			// only type and spacing are set here. Mermaid measures text with
+			// these values, so the font must match the one the page loads.
 			mermaidConfig: {
-				flowchart: { curve: 'basis' },
+				fontFamily: "'Geist Variable', ui-sans-serif, system-ui, sans-serif",
+				themeVariables: {
+					fontFamily: "'Geist Variable', ui-sans-serif, system-ui, sans-serif",
+					fontSize: '15px',
+				},
+				flowchart: {
+					curve: 'basis',
+					padding: 14,
+					nodeSpacing: 36,
+					rankSpacing: 44,
+					htmlLabels: true,
+					useMaxWidth: true,
+				},
+				sequence: { useMaxWidth: true, mirrorActors: false, actorFontWeight: 600 },
+				state: { useMaxWidth: true },
 			},
 		}),
 		starlight({
@@ -128,6 +145,15 @@ export default defineConfig({
 						{ label: 'Overview', slug: 'ml-suite' },
 						{ label: 'Axon', slug: 'ml-suite/axon' },
 						{ label: 'nexis-ml (legacy)', slug: 'ml-suite/nexis-ml' },
+					],
+				},
+				{
+					label: 'Design system',
+					collapsed: true,
+					items: [
+						{ label: 'Nexis Design', slug: 'design-system' },
+						{ label: 'The design language', slug: 'design-system/language' },
+						{ label: 'Apps built on it', slug: 'design-system/apps' },
 					],
 				},
 				{

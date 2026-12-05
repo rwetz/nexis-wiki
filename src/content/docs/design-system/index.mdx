@@ -1,0 +1,144 @@
+---
+title: Nexis Design
+description: The design system every Nexis-family app is built on, what is in it, how an app starts from it, and how a fix reaches every app.
+sidebar:
+  order: 1
+---
+import { Aside, Steps, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import LayerDiagram from '../../../components/LayerDiagram.astro';
+
+**Nexis Design** (`@nexis/design`) is the design system behind Nexis and the
+apps around it. It is one package that holds the look, the components and the
+rules, so an app built on it looks and behaves like the rest of the family
+without copying code from Nexis.
+
+<Aside type="tip" title="In short">
+One package, many apps. Tokens and themes decide the colours, about 70
+components and eight app templates decide the shapes, and a numbered rulebook
+decides how they are used. Apps depend on a release range, so a fix made once
+in the package reaches all of them.
+</Aside>
+
+## Who builds on it
+
+<LayerDiagram
+  summary="Nexis Design supplies tokens, themes, components, chrome and templates. The family apps Nexis, Epoch, Lens and Press, and BibleLM, Stipple and Vitrine from outside the family, each depend on it directly."
+  layers={[
+    {
+      label: 'The package',
+      items: [
+        { name: '@nexis/design', note: 'tokens, 22 themes, ~70 components, chrome, templates', accent: true, href: 'https://github.com/rwetz/nexis-design' },
+      ],
+      arrow: 'apps depend on a release range of it',
+    },
+    {
+      label: 'Apps',
+      items: [
+        { name: 'Nexis', note: 'family hub: terminal and workspace', href: '/basics/what-is-nexis/' },
+        { name: 'Epoch', note: 'family: datasets, SQL and runs', href: '/ecosystem/epoch/' },
+        { name: 'Lens', note: 'family: present code, diffs, Markdown', href: 'https://github.com/rwetz/nexis-lens' },
+        { name: 'Press', note: 'family: print effects for photos', href: '/design-system/apps/#press' },
+        { name: 'BibleLM', note: 'built on it: study Bible and GPT lab', href: '/design-system/apps/#biblelm' },
+        { name: 'Stipple', note: 'built on it: splat games and launcher', href: '/design-system/apps/#stipple' },
+        { name: 'Vitrine', note: 'built on it: storefront for your links', href: '/design-system/apps/#vitrine' },
+      ],
+    },
+  ]}
+  caption="Apps outside the family can use the package too. They take its language without being part of Nexis."
+/>
+
+See [Apps built on Nexis Design](/design-system/apps/) for what each one takes
+from the package and what it adds.
+
+## What is in it
+
+| Part | What it gives an app |
+|---|---|
+| **Tokens** | Every colour, size, radius and duration as a CSS variable in OKLCH. Components read tokens, never a raw colour. |
+| **Themes** | 22 themes, each light and dark: 17 Nexis palettes generated from one lightness ramp, plus Tokyo Night, Catppuccin, Nord, Gruvbox and Rosé Pine. A theme engine swaps the whole palette at runtime. |
+| **Components** | About 70 React components: controls, forms, overlays, the command palette, navigation, tables, trees, virtual lists, charts and feedback. |
+| **Glass** | A liquid-glass material and glass versions of the controls, for things that float over pictures, games or video. |
+| **Chrome** | The borderless window: title bar, window controls, resize edges and status bar, on Windows, macOS and Linux. |
+| **Icons** | One `<Icon name>` component with 172 named ideas, five sizes, and weight as state. |
+| **Motion** | Shared durations and curves, the blinking live state and the heptagram loader. |
+| **Templates** | Eight starting apps: dashboard, workbench, settings, explorer, console, wizard, launcher and minimal. |
+| **Rules** | A numbered rulebook (`RULES.md`) and tests that fail a build when a rule is broken. |
+
+The look itself, colour by colour, is on [The design language](/design-system/language/).
+
+## Starting an app
+
+New family apps are scaffolded, not hand-built. The script writes a complete
+Tauri 2 project with the package already wired in.
+
+<Steps>
+
+1. **Pick a template by the app's shape.** A list of records is `explorer`, an
+   editor is `workbench`, a log viewer is `console`, a game or media library
+   is `launcher`. If no template fits, the template gets added to the package
+   first, so the next app of that shape starts from it too.
+
+2. **Scaffold it** from a checkout of nexis-design:
+
+   ```bash
+   scripts/new-app.sh nexis-<name> <template> --with store,dialog
+   ```
+
+   `--with` wires Tauri plugins end to end. `--glass` starts the app with
+   window glass on.
+
+3. **Write the data contract first.** Types and the list of Rust commands go
+   in `src/backend.ts`, with believable fallbacks, so every screen can be built
+   and checked in a browser before the Rust side exists.
+
+4. **Build the screens, then the Rust.** Every data view gets its four states:
+   loading, empty, error and ready.
+
+5. **Verify.** `pnpm verify` runs the rule checks; then look at the app in
+   every theme, in light mode, at a small window size and with the keyboard
+   only.
+
+</Steps>
+
+## How a fix reaches every app
+
+A fix to the package is not finished when the package has it. It is finished
+when every app has it.
+
+```mermaid
+flowchart TD
+  F["A fix lands in nexis-design"] --> C["Logged in CHANGES.md<br/>with what apps must do"]
+  C --> R{"Does it ask<br/>anything of apps?"}
+  R -->|no| P["Patch release<br/>apps get it on install"]
+  R -->|yes| M["Minor release"]
+  M --> S["family-sync opens<br/>one pull request per app"]
+  S --> A["Each app ticks its<br/>checklist and merges"]
+```
+
+<p class="diagram-key">A patch reaches apps on their next install. A minor release asks something of each app, so each app gets its own pull request with a checklist.</p>
+
+- **CHANGES.md** records every change an app would notice, with an **Apps
+  must** line (what breaks if an app ignores it) and an **Apps adopt** line (a
+  new component that replaces something apps were building themselves).
+- **`pnpm consumers`** lists every app, which version it is on, how far behind
+  it is, and which package components it still keeps its own copy of.
+- **App findings** go the other way: when an app runs into a gap in the
+  package, it is written up in `docs/APP-FINDINGS.md` and fixed upstream.
+
+<Aside>
+The scaffold, the templates and the gallery all come from the same package, so
+a fix to a template reaches future apps on the day it lands.
+</Aside>
+
+## See it running
+
+The package ships a gallery of every component, theme and template. From a
+checkout of nexis-design, run `pnpm dev` and open **App templates** in the
+sidebar.
+
+<CardGrid>
+	<LinkCard title="The design language" href="/design-system/language/" description="Colour, type, space, motion and glass, and how Nexis differs from Ferrite." />
+	<LinkCard title="Apps built on it" href="/design-system/apps/" description="Seven apps, family and not: what each takes and what each adds." />
+	<LinkCard title="Themes in Nexis" href="/features/themes/" description="Picking, importing and making themes in the app." />
+	<LinkCard title="Source on GitHub" href="https://github.com/rwetz/nexis-design" description="The package, its rules, the gallery and the scaffold." />
+</CardGrid>

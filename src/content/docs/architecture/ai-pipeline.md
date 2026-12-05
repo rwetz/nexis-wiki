@@ -21,15 +21,16 @@ The order of this pipeline is not arbitrary:
 
 ```mermaid
 flowchart TD
-  A["buildConfiguredLanguageModel<br/>resolve provider + model"] --> B
-  B["convertToModelMessages"] --> C
-  C["pruneMessages<br/>reasoning: all, emptyMessages: remove"] --> D
-  D["compactModelMessagesDetailed<br/>fit the context window"] --> E
-  E["buildStableSystem + plan-mode prompt"] --> F
-  F["applyCacheBreakpoints"] --> G
-  G["streamText with buildTools<br/>capped at MAX_AGENT_STEPS"] --> H{"tool call?"}
-  H -->|yes| I["approval gate"] --> J["execute → result back into loop"] --> G
-  H -->|no| K["stream tokens to UI"]
+  A["1. Pick the provider and model<br/><small>buildConfiguredLanguageModel</small>"] --> B
+  B["2. Convert the chat to model messages<br/><small>convertToModelMessages</small>"] --> C
+  C["3. Drop old reasoning and empty turns<br/><small>pruneMessages</small>"] --> D
+  D["4. Shrink history to fit the context window<br/><small>compactModelMessagesDetailed</small>"] --> E
+  E["5. Add the system prompt<br/><small>buildStableSystem, plan mode</small>"] --> F
+  F["6. Mark what the provider may cache<br/><small>applyCacheBreakpoints</small>"] --> G
+  G["7. Stream the reply, tools available<br/><small>streamText, capped at MAX_AGENT_STEPS</small>"]:::accent --> H{"Did the model<br/>call a tool?"}
+  H -->|yes| I["Approval gate<br/>(asks you, per tool policy)"] --> J["Run it, feed the<br/>result back"] --> G
+  H -->|no| K["Show the answer"]
+  classDef accent stroke-width:2px
 ```
 
 **Pruning must precede compaction.** Reasoning blocks from prior turns are stripped

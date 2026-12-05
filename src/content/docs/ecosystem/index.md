@@ -19,6 +19,7 @@ separate.
 | [Synapse](/ml-suite/) | A Nexis workbench, opened in its own window and driven by a local engine. |
 | [nexis-ml](/ml-suite/nexis-ml/) | Legacy Python/PyTorch training engine. |
 | [Axon](/ml-suite/axon/) | The training engine behind Synapse and Pulse. |
+| [Nexis Design](/design-system/) | The design system every family app is built on: tokens, themes, components, chrome and templates. |
 | [nexisdev.org](https://nexisdev.org) | The marketing site. |
 | [This wiki](https://github.com/rwetz/nexis-wiki) | User documentation at `wiki.nexisdev.org`. |
 | [nexis-showcase-video](https://github.com/rwetz/nexis-showcase-video) | HyperFrames source for the looping product tour on nexisdev.org, built from real app screenshots. |
@@ -53,7 +54,7 @@ original work.
 ## Where to go next
 
 - [The Nexis family](/ecosystem/family/)
-
+- [Nexis Design](/design-system/)
 - [Workbench & feature packs](/features/workbench-packs/)
 - [Atlas](/ecosystem/nexis-dev-dashboard/)
 - [Pulse](/ecosystem/nexis-benchmark/)

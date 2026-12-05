@@ -4,6 +4,8 @@ description: How Nexis is put together, the two-process Tauri model, the IPC sea
 sidebar:
   order: 1
 ---
+import LayerDiagram from '../../../components/LayerDiagram.astro';
+
 
 Nexis is a [Tauri 2](https://tauri.app) desktop app, which means it is really **two
 processes** with very different privileges. Almost every other design decision in
@@ -15,31 +17,39 @@ A **Rust core process** owns everything privileged: PTY sessions, the filesystem
 git, subprocesses, the OS keychain, outbound HTTP. A **webview process** renders
 the entire UI in React 19. They talk over Tauri's IPC.
 
-```mermaid
-flowchart LR
-  subgraph webview["Webview process (WebKitGTK / WebView2 / WKWebView)"]
-    UI["React 19 UI<br/>terminal · editor · AI panel · git"]
-    ST["Zustand stores"]
-    BR["Bridge files<br/>pty-bridge · native · keyring · …"]
-    UI <--> ST
-    UI --> BR
-  end
-
-  subgraph core["Rust core process"]
-    CMD["~90 tauri::command handlers"]
-    PTY["PTY sessions<br/>portable-pty + threads"]
-    FS["fs · git · shell · lsp · dap"]
-    NET["net.rs (AI HTTP proxy)"]
-    SEC["secrets.rs (OS keychain)"]
-    CMD --> PTY & FS & NET & SEC
-  end
-
-  BR -- "invoke(), request/response" --> CMD
-  CMD -- "Channel, streaming bytes/events" --> BR
-  CMD -- "emit(), low-volume broadcast" --> UI
-
-  PTY -- "pipe" --> SHELL["shell process<br/>zsh · bash · pwsh · fish · cmd"]
-```
+<LayerDiagram
+  summary="The webview process holds the React UI and its state. It reaches the machine only by calling one of about 90 Rust commands, which own terminals, files and git, AI requests and the keychain. Terminals run your shell."
+  layers={[
+    {
+      label: 'Webview process',
+      items: [
+        { name: 'React UI', note: 'terminal, editor, AI panel, git' },
+        { name: 'App state', note: 'Zustand stores' },
+        { name: 'Bridge files', note: 'pty-bridge, native, keyring' },
+      ],
+      arrow: 'invoke() asks once; a Channel streams back; emit() broadcasts',
+    },
+    {
+      label: 'The seam',
+      items: [{ name: '~90 Rust commands', note: 'the only door from the UI to the machine', accent: true }],
+      arrow: 'each command calls into',
+    },
+    {
+      label: 'Rust core process',
+      items: [
+        { name: 'Terminals', note: 'PTY sessions, portable-pty', href: '/architecture/terminal/' },
+        { name: 'Files, git, LSP, debugger', note: 'fs, git, shell, lsp, dap' },
+        { name: 'AI requests', note: 'net.rs, the HTTP proxy', href: '/architecture/ai-pipeline/' },
+        { name: 'API keys', note: 'secrets.rs, the OS keychain', href: '/architecture/security/' },
+      ],
+      arrow: 'a terminal pipes to',
+    },
+    {
+      label: 'Your machine',
+      items: [{ name: 'Your shell', note: 'zsh, bash, pwsh, fish, cmd' }],
+    },
+  ]}
+/>
 
 **The webview holds the product logic.** The React app owns UI state, the editor,
 the entire AI agent loop, tab management, and the terminal front end. It runs with

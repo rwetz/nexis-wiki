@@ -47,8 +47,8 @@ working on a file.
 <Screenshot src={bottomPanelShot} alt="Nexis: The bottom panel holds session views; here, System Monitor" caption="The bottom panel holds session views; here, System Monitor." />
 
 ```mermaid
-flowchart LR
-  V["Built-in view"] --> K{"kind"}
+flowchart TD
+  V["Built-in view"] --> K{"What kind?"}
   K -->|contextual| R["Sidebar rail<br/>Files · Source Control · Outline<br/>Symbol Search · Bookmarks · Recent Files"]
   K -->|session| P["Bottom panel (Ctrl/Cmd+J)<br/>Problems · Build · Tests · Debugger · Activity<br/>REPL · Database · SSH · Command History · System Monitor"]
   K -->|workbench| W["Own window, title-bar launcher<br/>SVG Studio · ML Lab · Web · Documents<br/>Atlas · Benchmark"]

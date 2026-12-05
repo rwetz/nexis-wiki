@@ -48,7 +48,7 @@ Each session runs four named threads (`nexis-pty-*`, greppable in logs) around o
 shared buffer:
 
 ```mermaid
-flowchart LR
+flowchart TB
   SH["shell process"]
   R["nexis-pty-reader<br/>reads PTY → appends"]
   PB[("pending<br/>Mutex&lt;Vec&lt;u8&gt;&gt;<br/>cap 4 MiB")]

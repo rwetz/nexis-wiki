@@ -1,0 +1,137 @@
+---
+title: Apps built on Nexis Design
+description: Nexis, Epoch, Lens, Press, BibleLM, Stipple and Vitrine, what each one takes from the design system and what each adds on top.
+sidebar:
+  order: 3
+---
+import { Aside, Badge } from '@astrojs/starlight/components';
+
+Every app here depends on [`@nexis/design`](/design-system/). They share the
+tokens, the theme engine, the window chrome and the rules, so a shortcut, a
+theme or a dialog works the same way in each. What changes from app to app is
+the content and, sometimes, a theme or two of its own.
+
+| App | Kind | Takes from the package | Adds |
+|---|---|---|---|
+| [Nexis](#nexis) | Family hub | Everything; the package was cut from it | Terminal, editor, AI panel, workbenches |
+| [Epoch](#epoch) | Family app | Components, chrome, the app shell | The family's reference for a finished app |
+| [Lens](#lens) | Family app | Tokens, theme engine, chrome, cursors | Hand-gesture control |
+| [Press](#press) | Family app | Components, chrome, themes | Print, paint and film effects as shaders |
+| [BibleLM](#biblelm) | Built on it | Tokens, theme engine, palette ranking, chrome | Four themes of its own, scripture typography, engravings |
+| [Stipple](#stipple) | Built on it | Shell, HUD, palette, themes | Five splat-rendered games and their launcher |
+| [Vitrine](#vitrine) | Built on it | Components, shop recipe, chrome | A private storefront for your product links |
+
+<Aside title="Family app or built on it?">
+A **family app** is part of Nexis: it links to and from the hub and ships under
+the Nexis name. An app **built on** Nexis Design only borrows the language. It
+is its own product, with its own name and, often, its own themes.
+</Aside>
+
+## Nexis
+
+<Badge text="Hub" />
+
+Nexis is where the design system came from. The themes, the stylesheet, the
+icon registry and most components started in Nexis and were lifted into the
+package, which is kept in step with it. Nexis still holds some components of
+its own that are moving onto the package over time.
+
+[What is Nexis?](/basics/what-is-nexis/)
+
+## Epoch
+
+<Badge text="Family" />
+
+Epoch is a local research studio for your own models and data: datasets with
+DuckDB and SQL, training runs and weight files. It runs on its own and as a
+window inside Nexis.
+
+Epoch is the **reference for how a finished family app feels**. Its app shell,
+where the title bar drops in, the body rises and the status bar fades in last,
+became the package's shell classes, there for any full-window app to use.
+
+[Epoch in this wiki](/ecosystem/epoch/) · [Source](https://github.com/rwetz/nexis-epoch)
+
+## Lens
+
+<Badge text="Family" />
+
+Lens presents code, Git diffs and Markdown, with hand gestures as an extra
+layer for when you step back from the laptop. Keyboard and mouse still do
+everything. It takes the tokens, theme engine, borderless chrome and cursors
+from the package.
+
+[Source](https://github.com/rwetz/nexis-lens)
+
+## Press
+
+<Badge text="Family" />
+
+Press applies print, paint and film effects to photos: drop in a photo, pick a
+shader, tune it, and export at any size. The first effect recreates a banknote
+engraving; screenprint and liquid chrome are bundled too. Its shaders are data, not
+code, and install from the public
+[press-shaders](https://github.com/rwetz/press-shaders) library.
+
+Press is not public yet.
+
+## BibleLM
+
+<Badge text="Built on Nexis Design" variant="note" />
+
+BibleLM is an illustrated study Bible with a small GPT inside it, trained from
+scratch on Scripture, that you can look into layer by layer. It is not a Nexis
+app, but it is built entirely on the Nexis design language.
+
+**What it takes.** The providers, tokens and theme engine; the command palette's
+ranking; the borderless chrome; the rule of one accent.
+
+**What it adds.** A scriptorium layer on top: Bible typography, Gustave Doré's
+engravings beside the verses they depict, and four themes registered with the
+Nexis theme engine.
+
+| Theme | Feel | The one accent |
+|---|---|---|
+| **Vellum** | warm parchment, iron-gall ink (light) | rubric red, as medieval scribes marked headings |
+| **Nocturne** | lamp-black, bone text (dark) | gilt |
+| **Tenebrae** | Caravaggio's black ground, lead-white text | his vermilion |
+| **Sub Rosa** | cold green-black; only in the curiosities mode | brimstone |
+
+Each still follows the family rule: one accent, and it marks the current verse,
+the selected note and the primary action, nothing else.
+
+[Source](https://github.com/rwetz/biblelm)
+
+## Stipple
+
+<Badge text="Built on Nexis Design" variant="note" />
+
+Stipple gathers five small games, drawn entirely in splats on one shared
+renderer, into a desktop game launcher: a library of covers, a page per game,
+and a pause menu with each game's options. It takes the family's shell, HUD,
+palette and themes, and keeps its own name.
+
+Stipple is the package's example of why templates matter: it started from
+the minimal template and had to invent a launcher shell on its own. The
+package now has a **launcher** template, so the next app of that shape starts
+from one.
+
+Stipple is a private project.
+
+## Vitrine
+
+<Badge text="Built on Nexis Design" variant="note" />
+
+Vitrine turns a pile of product links into a private storefront: departments,
+filters, and a cart grouped by store, with prices and dead links re-checked on
+a schedule. Pages are read with plain code, no language model, and everything
+stays in a local SQLite file. Its shop pages use the package's product cards,
+price tags and filter panel.
+
+Vitrine is a private project.
+
+## Building your own
+
+To start an app on Nexis Design, follow
+[Starting an app](/design-system/#starting-an-app). New apps begin on the
+current release range, so every fix the package has made is already in them.

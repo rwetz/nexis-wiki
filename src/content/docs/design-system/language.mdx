@@ -1,0 +1,183 @@
+---
+title: The design language
+description: How Nexis-family apps look and move, colour, type, space, motion and glass, and how the Nexis look differs from Ferrite's.
+sidebar:
+  order: 2
+---
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import Swatches from '../../../components/Swatches.astro';
+
+<Aside type="tip" title="In one line">
+Clean glass over neutral greys, one accent, a terminal's sense of time,
+self-drawn window chrome, and a theme engine that swaps the whole palette while
+the app runs.
+</Aside>
+
+This page describes the look. The rules that enforce it live in
+[nexis-design's `RULES.md`](https://github.com/rwetz/nexis-design/blob/main/docs/RULES.md),
+and the values below are taken from its stylesheet.
+
+## Seven principles
+
+Each principle is a question to ask of a screen. When two disagree, the one
+higher in the list wins.
+
+| # | Principle | The question to ask |
+|---|---|---|
+| 1 | **Predictable** | Can this screen be in a state its code did not name? |
+| 2 | **Clear** | Would someone new know what this does before clicking it? |
+| 3 | **Hierarchy** | Squint at the screen: is the first thing you see the thing that matters? |
+| 4 | **Deference** | If this element were removed, would anyone miss what it said? |
+| 5 | **Consistency** | Is there already a component or a rule for this? |
+| 6 | **Responsive feedback** | After a click, how does the person know it worked? |
+| 7 | **Adaptable** | Does it still work at 1024 px, at 150%, without a mouse, in light mode? |
+
+## Colour
+
+Every colour is a **token**, written in OKLCH, and components only ever use
+tokens. A raw hex value cannot follow a theme change, so the package's tests
+fail on one.
+
+### One accent
+
+The default theme in dark mode:
+
+<Swatches
+  swatches={[
+    { name: 'background', value: 'oklch(0.148 0.004 228.8)', note: 'the page' },
+    { name: 'card', value: 'oklch(0.218 0.008 223.9)', note: 'raised surfaces' },
+    { name: 'muted-foreground', value: 'oklch(0.723 0.014 214.4)', note: 'secondary text' },
+    { name: 'foreground', value: 'oklch(0.987 0.002 197.1)', note: 'text' },
+    { name: 'brand', value: 'oklch(0.72 0.15 35)', note: 'the one accent: coral' },
+  ]}
+/>
+
+`brand` is the only colour with an opinion. It marks **the one action a
+screen exists for, keyboard focus, and live progress**. It is never
+decoration, never a link and never the selected row (selection is neutral). On
+every other theme, the accent follows that theme's own focus colour, so the
+whole app re-tints with it.
+
+### Status colours come from the terminal
+
+Success, warning and info are the theme's own ANSI green, yellow and blue.
+Every theme is generated with contrast floors for its ANSI colours, so a status
+badge stays readable on every background without anyone checking by hand.
+
+### Themes and contrast
+
+- **22 themes**, each with light and dark: 17 Nexis palettes generated from one
+  shared lightness ramp, and five community themes kept as their authors made
+  them.
+- A test re-checks the floors on every commit: text at least 11:1, muted text
+  and the accent at least 4.5:1, ANSI colours at least 4:1.
+- **High contrast** works on top of any theme, from the user's setting or the
+  operating system.
+- **No rainbow.** Text and icons are one flat colour. No category, hover or
+  border gets its own hue.
+
+## Type
+
+Two faces. **Inter** for everything a person reads, **Geist Mono** for code,
+paths and ids.
+
+| Step | Size | Used for |
+|---|---|---|
+| `text-micro` | 10px | badges, counters, key chips |
+| `text-caption` | 11px | metadata, the status bar, section labels |
+| `text-ui` | 12px | panel rows, lists, menus |
+| `text-body` | 13px | navigation, trees, prose |
+| `text-sm` and up | 14px+ | inputs, body copy, titles |
+
+Numbers use tabular figures so columns line up. Titles are Inter at weight 600,
+so a heading and the rows under it share a skeleton.
+
+**Icons** go through one `<Icon name>` component: call sites name an idea
+(`refresh`, `git-branch`), never a vendor's glyph, so one idea is one glyph
+everywhere. Five sizes. A filled icon means active. No emoji anywhere: the OS
+draws them, so they look different on every platform.
+
+## Space and shape
+
+- **One radius knob.** Controls are pills, floating surfaces are well rounded,
+  panels and cards a little less, the window itself 12px.
+- **Depth from surfaces, not shadows.** Background, then card, then popover,
+  each a step lighter, with a faint hairline. Shadows only on things that float.
+- **Concentric corners.** A rounded thing inside a rounded thing takes the
+  outer radius minus the padding.
+- **Rhythm.** Title bar 48px, toolbar 48px, status bar 28px, rows 28 to 32px, a
+  4px grid between.
+
+## Motion
+
+Nexis's motion comes from what it is: a terminal. Transitions are short and
+decisive, waiting states **blink** at a caret's pace instead of breathing, and
+nothing bounces.
+
+| Token | Value | For |
+|---|---|---|
+| `--dur-tap` | 90ms | toggles, chevrons, hovers |
+| `--dur-panel` | 140ms | popovers, tooltips |
+| `--dur-window` | 200ms | dialogs, sheets |
+| `--dur-scene` | 420ms | a canvas or window arriving |
+| `--blink-cadence` | 1060ms | a VT100 caret: live indicators |
+| `--loader-cadence` | 1400ms | one lap of the loader round the heptagram |
+
+Three rules: **motion marks events** (live data never animates, because a
+tweening chart shows values that never existed), **leaving is faster than
+arriving**, and **reduced motion turns it all off**.
+
+## Glass
+
+Glass is for things that float over imagery: a game, cover art, a video, a
+canvas. Over a plain list or form there is nothing behind it to bend, so the
+ordinary components are used there.
+
+| Variant | Looks like | Use it for |
+|---|---|---|
+| `default` | a light frost that bends | buttons, toolbars, a dock |
+| `regular` | a heavy frost | anything with text: menus, panels, sheets |
+| `clear` | barely frosted, bent at the rim | over pictures and video |
+
+The whole window can be glass too. That is the user's choice in Settings, and
+with it on, ordinary buttons, switches, menus and dialogs turn to glass on
+their own. Editors and long forms opt out. In Nexis the setting is
+**Settings → Themes → Glass**; see [Themes](/features/themes/#window-glass).
+
+## Window chrome
+
+<Tabs syncKey="os">
+	<TabItem label="Windows">
+		No system frame. The app draws its own title bar, 12px rounded corners and
+		minimize, maximize and close buttons. Close turns red on hover.
+	</TabItem>
+	<TabItem label="macOS">
+		The native traffic lights stay, over the app's own title bar. The title bar
+		leaves room for them on the left and draws no buttons of its own.
+	</TabItem>
+	<TabItem label="Linux">
+		Like Windows, plus invisible resize strips on the edges, because an
+		undecorated GTK window has no resize borders of its own.
+	</TabItem>
+</Tabs>
+
+Every window is created hidden and shown after its first paint, so it never
+flashes white before the theme loads.
+
+## Nexis and Ferrite: same rules, two looks
+
+[Ferrite](https://github.com/rwetz/ferrite-design) is the sister family of small
+native Rust apps. It kept the rules and replaced the look.
+
+| Rule (shared) | Nexis | Ferrite |
+|---|---|---|
+| One accent carries identity | coral | phosphor amber |
+| Neutral base | cool greys, translucent glass | iron greys, opaque |
+| Every action in a palette | Command palette, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> | Command palette, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> |
+| Corners | one radius, pill controls | square |
+| Depth | surface steps, glass where floating | lines and surface steps only |
+| Texture | soft glow | ordered dither |
+| Fonts | Inter, Geist Mono | a VGA pixel face, JetBrains Mono |
+| Built with | Tauri 2, React 19, Tailwind 4 | Rust and GPUI |
+
+The two families never mix tokens in one app.

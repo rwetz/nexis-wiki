@@ -294,6 +294,124 @@ summary,
   height: auto;
 }
 
+/* Mermaid in the house colours. Mermaid writes its own palette into an ID-
+   scoped <style> inside each SVG, so these need !important to win. Colours
+   come from the wiki tokens, which flip with the light/dark toggle; only
+   colour and stroke are changed here, never sizes, because Mermaid measured
+   the text before this CSS applies. */
+.mermaid svg {
+  --mm-fill: var(--nx-card);
+  --mm-line: var(--sl-color-gray-4);
+  --mm-text: var(--sl-color-white);
+  --mm-quiet: var(--sl-color-gray-3);
+}
+.mermaid .node rect,
+.mermaid .node polygon,
+.mermaid .node circle,
+.mermaid .node path,
+.mermaid .actor,
+.mermaid rect.actor,
+.mermaid .labelBox,
+.mermaid .stateGroup rect,
+.mermaid g.stateGroup .state-title,
+.mermaid .node .label-container {
+  fill: var(--mm-fill) !important;
+  stroke: var(--nx-hair) !important;
+  stroke-width: 1px !important;
+}
+.mermaid .node rect,
+.mermaid rect.actor {
+  rx: 10px;
+  ry: 10px;
+}
+/* <small> in a label holds the code name under the plain-words name. */
+.mermaid .nodeLabel small {
+  font-family: var(--sl-font-mono);
+  font-size: 0.8em;
+  color: var(--mm-quiet) !important;
+}
+.mermaid .node.accent rect,
+.mermaid .node.accent polygon {
+  stroke: var(--nx-brand) !important;
+  stroke-width: 1.5px !important;
+}
+.mermaid .node.reject rect {
+  fill: color-mix(in oklch, var(--nx-card) 80%, oklch(0.6 0.18 25)) !important;
+}
+.mermaid .cluster rect {
+  fill: color-mix(in oklch, var(--nx-raised) 60%, transparent) !important;
+  stroke: var(--nx-hair) !important;
+  rx: 14px;
+}
+.mermaid .nodeLabel,
+.mermaid .label,
+.mermaid .label text,
+.mermaid text.actor > tspan,
+.mermaid .messageText,
+.mermaid .noteText,
+.mermaid .noteText > tspan,
+.mermaid .labelText,
+.mermaid .loopText,
+.mermaid .stateLabel,
+.mermaid g.stateGroup text,
+.mermaid .nodeLabel p {
+  fill: var(--mm-text) !important;
+  color: var(--mm-text) !important;
+}
+.mermaid .cluster-label .nodeLabel,
+.mermaid .cluster-label span,
+.mermaid .cluster text {
+  fill: var(--mm-quiet) !important;
+  color: var(--mm-quiet) !important;
+  font-weight: 600;
+}
+.mermaid .edgeLabel,
+.mermaid .edgeLabel p,
+.mermaid .edgeLabel span,
+.mermaid .labelBkg {
+  background: var(--sl-color-bg) !important;
+  background-color: var(--sl-color-bg) !important;
+  color: var(--mm-quiet) !important;
+  fill: var(--mm-quiet) !important;
+}
+.mermaid .edgeLabel rect {
+  fill: var(--sl-color-bg) !important;
+  opacity: 1 !important;
+}
+.mermaid .flowchart-link,
+.mermaid .edgePath .path,
+.mermaid .messageLine0,
+.mermaid .messageLine1,
+.mermaid .transition,
+.mermaid .actor-line {
+  stroke: var(--mm-line) !important;
+}
+.mermaid marker path,
+.mermaid .arrowheadPath,
+.mermaid #arrowhead path,
+.mermaid .marker {
+  fill: var(--mm-line) !important;
+  stroke: var(--mm-line) !important;
+}
+.mermaid .note {
+  fill: color-mix(in oklch, var(--nx-brand) 12%, var(--nx-card)) !important;
+  stroke: color-mix(in oklch, var(--nx-brand) 40%, transparent) !important;
+}
+.mermaid .stateGroup circle,
+.mermaid .start-state,
+.mermaid .end-state-inner {
+  fill: var(--mm-text) !important;
+  stroke: var(--mm-text) !important;
+}
+
+/* A plain-words reading of the diagram right under it, for people who skim
+   and for screen readers (Mermaid's SVG has no useful alt text). */
+.diagram-key {
+  margin-top: 0.4rem !important;
+  font-size: 0.85rem;
+  color: var(--sl-color-gray-3);
+}
+
 /* Direct routes to common tasks without adding a client-side island. */
 .docs-quick-links {
   display: grid;
